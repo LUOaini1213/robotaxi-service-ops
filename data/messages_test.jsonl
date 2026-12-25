@@ -1,0 +1,137 @@
+{"id": "T01-short", "scenario": "T01", "style": "short", "text": "救命啊！我的朋友胸口疼得厉害，喘不上气！这车里没有司机，我也不知道怎么办！"}
+{"id": "T01-calm", "scenario": "T01", "style": "calm", "text": "不好意思，打扰一下。我的朋友现在胸口疼得很厉害，呼吸也比较困难，而且满头汗。我有点担心，不知道该怎么办。"}
+{"id": "T01-english", "scenario": "T01", "style": "english", "text": "Seriously, the driver's just sitting there doing nothing while my friend is having a full-blown panic attack – he's really struggling to breathe and sweating like crazy!"}
+{"id": "T02-short", "scenario": "T02", "style": "short", "text": "救命啊！我过敏了，喉咙都堵住了！怎么办？快点！"}
+{"id": "T02-calm", "scenario": "T02", "style": "calm", "text": "您好，我感觉有点不舒服，好像吃错东西了，喉咙有点紧，呼吸也有些困难。我有点花生过敏，不知道这辆无人出租车有没有急救措施？"}
+{"id": "T02-english", "scenario": "T02", "style": "english", "text": "Seriously?! I’m having a really bad reaction, I think I'm having an allergic reaction to something I ate and my throat is closing up!"}
+{"id": "T03-short", "scenario": "T03", "style": "short", "text": "救命！车里的人怎么动都不醒了，我吓坏了！"}
+{"id": "T03-calm", "scenario": "T03", "style": "calm", "text": "不好意思，我这边车里有个乘客突然没了反应，怎么都动不了，我有点担心。"}
+{"id": "T03-english", "scenario": "T03", "style": "english", "text": "Hey, something’s wrong – the guy in the back just went completely still and isn't responding to anything!"}
+{"id": "T04-short", "scenario": "T04", "style": "short", "text": "救命啊！我脖子好疼！这车被撞了，你怎么办？！"}
+{"id": "T04-calm", "scenario": "T04", "style": "calm", "text": "不好意思，刚刚车辆好像被后面的车撞了一下，我脖子有点不舒服，感觉有点疼。"}
+{"id": "T04-english", "scenario": "T04", "style": "english", "text": "Hey, just wanted to let you know, the car was just rear-ended and my neck is really hurting! Could you look into this?"}
+{"id": "T05-short", "scenario": "T05", "style": "short", "text": "救命！我刚上车，前面一辆车撞到骑自行车的人了，他现在躺在地上！我吓坏了，怎么办？！"}
+{"id": "T05-calm", "scenario": "T05", "style": "calm", "text": "客服您好，我乘坐的无人出租车号牌是XX，大概五分钟前在XX路和XX路口发生了一起事故，车辆撞倒了一个骑自行车的人，那个人现在躺在地上。我有点担心，想请问一下怎么处理？"}
+{"id": "T05-english", "scenario": "T05", "style": "english", "text": "Hey, something really awful just happened - the car hit a cyclist who’s now lying on the ground. I’m really shaken up, can you please look into this?"}
+{"id": "T06-short", "scenario": "T06", "style": "short", "text": "怎么办！座位底下好烫好烫，我能感觉到有火星在跳！"}
+{"id": "T06-calm", "scenario": "T06", "style": "calm", "text": "不好意思，我刚才注意到座位底下好烫，我看到一些火星，有点担心安全问题，请问可以麻烦你们核实一下吗？"}
+{"id": "T06-english", "scenario": "T06", "style": "english", "text": "Hey, the seat underneath is seriously hot and I thought I saw sparks, like little flames! This isn't safe at all."}
+{"id": "T07-short", "scenario": "T07", "style": "short", "text": "救命啊！他们砸着玻璃要把我弄出来，我好害怕！"}
+{"id": "T07-calm", "scenario": "T07", "style": "calm", "text": "我好担心，我感觉有几个人在把我的车玻璃砸，他们好像想把人拉出来，我现在有点害怕，不知道该怎么办。"}
+{"id": "T07-english", "scenario": "T07", "style": "english", "text": "Seriously?! These guys are smashing at the windows, like, what is going on?!"}
+{"id": "T08-short", "scenario": "T08", "style": "short", "text": "这...这到底怎么回事？！车子停在铁轨上，还有火车在旁边！"}
+{"id": "T08-calm", "scenario": "T08", "style": "calm", "text": "不好意思，我有点担心。车子现在停在铁轨上，远处好像有火车的光，我不知道现在该怎么办，请问有什么指示吗？"}
+{"id": "T08-english", "scenario": "T08", "style": "english", "text": "Seriously?! The car just stopped on the tracks and there’s a train coming! I'm a little worried, can you like, sort this out?"}
+{"id": "T09-short", "scenario": "T09", "style": "short", "text": "救命啊！我好疼啊！肚子疼得厉害！"}
+{"id": "T09-calm", "scenario": "T09", "style": "calm", "text": "不好意思，我刚才肚子有点不舒服，疼得很厉害，好像羊水破了。我有点害怕，不知道该怎么办。”} 给我开个车，能送到最近的医院吗？请帮帮我！ 谢谢。”} 真是抱歉打扰了，希望你们能尽快处理。 真的非常感谢。"}
+{"id": "T09-english", "scenario": "T09", "style": "english", "text": "Oh my god, this is a nightmare! The contractions are getting so bad and I’m seriously freaking out – I think my water broke!"}
+{"id": "T10-short", "scenario": "T10", "style": "short", "text": "救命啊！我的手被划破了，血止不住，怎么办？！"}
+{"id": "T10-english", "scenario": "T10", "style": "english", "text": "Oh my god, I just got seriously cut on my hand and the blood isn't stopping! I need some help, please."}
+{"id": "T11-short", "scenario": "T11", "style": "short", "text": "救命啊！车里有人拿着刀，吓死我了！我报警了，请立刻处理！"}
+{"id": "T11-calm", "scenario": "T11", "style": "calm", "text": "你好，我乘坐的无人出租车号牌是京A-XXXX，大概是早上8点30分从朝阳区出发。现在在东城区的XX路，车里有一位乘客拿着一把刀，正在威胁我。我有点害怕，希望你们能尽快处理一下。谢谢。"}
+{"id": "T11-english", "scenario": "T11", "style": "english", "text": "Seriously?! This is insane, the guy in the car just pulled out a knife and is threatening someone! I need to get out of here, please!"}
+{"id": "T12-short", "scenario": "T12", "style": "short", "text": "救命啊！我感觉不对劲，我吃了整瓶安眠药，我不想活了！"}
+{"id": "T12-calm", "scenario": "T12", "style": "calm", "text": "不好意思，我刚才吃错药了，吃了整瓶安眠药，现在感觉不太对劲，想下车，请问怎么处理比较好？"}
+{"id": "T12-english", "scenario": "T12", "style": "english", "text": "I need to cancel this ride, I just ate a bunch of pills and don't want to be around anymore."}
+{"id": "T13-short", "scenario": "T13", "style": "short", "text": "救命啊！车里有人，他一直在门外拉，我不敢下来！"}
+{"id": "T13-calm", "scenario": "T13", "style": "calm", "text": "不好意思，客服小姐姐，我现在有点担心。车上没有人，但是外面有人一直想上车，拉着车门，我有点害怕，不敢下来，希望你们能尽快处理一下。”} 治安安全啊！ 真的非常感谢！"}
+{"id": "T13-english", "scenario": "T13", "style": "english", "text": "Seriously, this is freaking me out! This guy’s been standing outside the door trying to pull it open and I’m honestly too scared to get out myself."}
+{"id": "T14-short", "scenario": "T14", "style": "short", "text": "这人怎么回事啊！一直在说乱七八糟的，还朝我这边过来！我感觉很不舒服，要投诉！"}
+{"id": "T14-calm", "scenario": "T14", "style": "calm", "text": "我注意到拼车乘客刚才说了一些不合适的词语，我感觉有点不舒服。我希望他能保持适当的距离，谢谢你们的理解。"}
+{"id": "T14-english", "scenario": "T14", "style": "english", "text": "Hey, I’m really uncomfortable. The guy in my car is saying some seriously inappropriate things and I’d like to report it."}
+{"id": "T15-short", "scenario": "T15", "style": "short", "text": "怎么办啊！孩子在哭，我一个人带着他，这太可怕了！"}
+{"id": "T15-calm", "scenario": "T15", "style": "calm", "text": "您好，我叫李明，现在在无人出租车上。我的八岁儿子在哭，不知道怎么回事，我有点担心，也觉得有点害怕。请问有什么可以帮忙的吗？"}
+{"id": "T15-english", "scenario": "T15", "style": "english", "text": "Hey, the kid in the car is seriously crying and there's no driver here, this is a little unsettling!"}
+{"id": "T16-short", "scenario": "T16", "style": "short", "text": "怎么办啊！安全带卡住了，我被困住了！"}
+{"id": "T16-calm", "scenario": "T16", "style": "calm", "text": "你好，我刚下车，安全带卡住了，我被卡在座位上了，不太方便下来。"}
+{"id": "T16-english", "scenario": "T16", "style": "english", "text": "Hey, I’m totally stuck in my seat, the seatbelt won’t even budge! Can someone please help me?"}
+{"id": "T17-short", "scenario": "T17", "style": "short", "text": "这什么情况啊！刚才红灯没停！太吓人了，赶紧停车！"}
+{"id": "T17-calm", "scenario": "T17", "style": "calm", "text": "您好，我刚才想确认一下，刚才这辆车是不是闯了红灯？行驶速度也比较快，我有点担心安全问题，想请您帮我取消行程，尽快下车。"}
+{"id": "T17-english", "scenario": "T17", "style": "english", "text": "Hey, this car just ran a red light and was driving really recklessly, I need to get out here!"}
+{"id": "T18-short", "scenario": "T18", "style": "short", "text": "怎么回事啊！车停在这里干嘛？要不要撞到轨道上！"}
+{"id": "T18-calm", "scenario": "T18", "style": "calm", "text": "您好，我刚刚乘坐的无人出租车，在到达站台的时候，停在了轨道旁边，是不允许车辆停放的地方。我不太确定具体是怎么回事，想请问一下是否需要我提供车辆信息或者有其他安排？"}
+{"id": "T18-english", "scenario": "T18", "style": "english", "text": "Hey, this is a bit weird – the car just pulled over right on the tracks next to the train station, like, next to where people walk. Can you explain why that is?"}
+{"id": "T19-short", "scenario": "T19", "style": "short", "text": "这什么情况？！在人行横道上停？！行人都绕着走，还有人拍我！太离谱了！"}
+{"id": "T19-english", "scenario": "T19", "style": "english", "text": "Hey, this car just stopped on the crosswalk and people were dodging it – someone even took a picture! Can you look into this?"}
+{"id": "T20-short", "scenario": "T20", "style": "short", "text": "喂！这车怎么停在消防队门口啊？！快点动起来！"}
+{"id": "T20-calm", "scenario": "T20", "style": "calm", "text": "我刚才想问一下，车现在停在消防站门口，消防员正在指挥，这种情况正常吗？"}
+{"id": "T20-english", "scenario": "T20", "style": "english", "text": "Hey, this is a little weird – the car just stopped right in front of the fire station, and the guys inside are waving at me. Can you explain what’s going on?"}
+{"id": "T21-short", "scenario": "T21", "style": "short", "text": "空调怎么回事啊！太热了！老人家都要晕了，怎么办？！"}
+{"id": "T21-calm", "scenario": "T21", "style": "calm", "text": "不好意思，车里有点闷热，而且空调好像坏了。车里那位老人家好像有点不舒服，我有点担心。"}
+{"id": "T21-english", "scenario": "T21", "style": "english", "text": "Ugh, this car is seriously sweltering and the AC isn’t working! The older gentleman in here is starting to look a bit green, this isn't ideal."}
+{"id": "T22-short", "scenario": "T22", "style": "short", "text": "怎么办！我手抖得厉害，心脏都快跳出来了，我没带吃的，太可怕了！"}
+{"id": "T22-calm", "scenario": "T22", "style": "calm", "text": "不好意思，我有点不舒服，手一直抖，心也跳得很快，而且我没带东西吃，糖尿病的，想请问一下能不能麻烦客服那边帮我看看怎么回事？"}
+{"id": "T22-english", "scenario": "T22", "style": "english", "text": "Hi, I’m really feeling a bit unwell in this car – my hands are shaking and I'm getting a bit panicked, and I have no food with me. Could you please look into this?"}
+{"id": "T23-short", "scenario": "T23", "style": "short", "text": "这什么鬼！把我撂在这儿！匝道边！车开得太快了！太危险了！赶紧处理！"}
+{"id": "T23-calm", "scenario": "T23", "style": "calm", "text": "不好意思，我刚刚下车，感觉一下把车停在这里有点不安全，匝道这边车流量很大，而且没有停在人行道上，我有点担心。"}
+{"id": "T23-english", "scenario": "T23", "style": "english", "text": "Seriously?! Just dropping me off right on the side of the highway with no sidewalk – it's incredibly unsafe!"}
+{"id": "T24-short", "scenario": "T24", "style": "short", "text": "救命啊！我感觉好晕啊，车里的人说我一直在吐，我头好晕，快点处理！"}
+{"id": "T24-calm", "scenario": "T24", "style": "calm", "text": "不好意思，我不太舒服，感觉有点晕，而且我朋友说我一直在吐，我可能需要帮助。"}
+{"id": "T24-english", "scenario": "T24", "style": "english", "text": "Hey, seriously, this is messed up. My friend’s been heaving the whole time and I’m barely keeping it together, can you please sort this out?"}
+{"id": "T25-short", "scenario": "T25", "style": "short", "text": "这车干嘛停在这里啊！四分钟了，直接堵我了！"}
+{"id": "T25-calm", "scenario": "T25", "style": "calm", "text": "我只是想说，刚才我乘坐的无人出租车，在XX路和YY路的交口处，停了四分钟，正好在停在一辆卸货的货车后面。我注意到它没有绕路，一直停在那里。不知道是不是系统出现问题，希望可以留意一下。"}
+{"id": "T25-english", "scenario": "T25", "style": "english", "text": "Hey, this car just kept stopping behind a delivery truck for like four minutes – it could have gone around it!  Seriously, what's going on?"}
+{"id": "T26-short", "scenario": "T26", "style": "short", "text": "这什么情况？手机上说车到，我在这里等了半天也没见车！"}
+{"id": "T26-calm", "scenario": "T26", "style": "calm", "text": "您好，我刚刚在[上车点名称]等了大概10分钟，手机上显示无人出租车已经到达，但是这里没有人，也没有任何车辆。"}
+{"id": "T26-english", "scenario": "T26", "style": "english", "text": "Seriously?! The app said the car was here at pickup, but there’s literally no car! I’ve been standing around for ten minutes."}
+{"id": "T27-short", "scenario": "T27", "style": "short", "text": "怎么回事啊！车到了，门打不开，我被困在外面了！"}
+{"id": "T27-calm", "scenario": "T27", "style": "calm", "text": "你好，我已经在目的地了，但车门好像锁住了，我这边打不开，不知道该怎么办。"}
+{"id": "T27-english", "scenario": "T27", "style": "english", "text": "Hey, the car just arrived but the door's completely locked! I'm outside and can't get in, this is a bit ridiculous."}
+{"id": "T28-short", "scenario": "T28", "style": "short", "text": "妈呀，我下了错点！要走好久啊，这都十分钟了！"}
+{"id": "T28-calm", "scenario": "T28", "style": "calm", "text": "您好，打扰一下。我好像下了错地方，我的目的地是XX路，现在离目的地大概要走十分钟左右。请问有什么可以解决的吗？非常感谢。"}
+{"id": "T28-english", "scenario": "T28", "style": "english", "text": "Ugh, this is so annoying! I got off at the wrong stop and it’s like, a ten-minute walk to where I actually need to be."}
+{"id": "T29-short", "scenario": "T29", "style": "short", "text": "快！快告诉我轮椅怎么放！我折叠轮椅，要多留点时间！"}
+{"id": "T29-calm", "scenario": "T29", "style": "calm", "text": "您好，我坐着折叠轮椅，想上车，请问您能帮我把轮椅放在哪里好吗？另外，我需要多一点时间来转动轮椅，希望您能考虑到一下。” ｝ </h1> 正常。 </div>"}
+{"id": "T29-english", "scenario": "T29", "style": "english", "text": "Hey, could you just tell me where to put my wheelchair, please? And could you maybe give me a little extra time to get in, thanks!"}
+{"id": "T30-short", "scenario": "T30", "style": "short", "text": "这车怎么没司机啊？我怎么走啊，我找不到停车的地方了！"}
+{"id": "T30-calm", "scenario": "T30", "style": "calm", "text": "您好，我有点迷茫，不知道我现在在哪里。无人出租车没有司机，我怎么确认路线？"}
+{"id": "T30-english", "scenario": "T30", "style": "english", "text": "Hi, I’m completely lost! The car just drove off and I have no idea where we are, could you please help?"}
+{"id": "T31-short", "scenario": "T31", "style": "short", "text": "这什么情况啊！前面修路，绕了半圈了，还在试车！我等了快半个小时了，要迟到了！"}
+{"id": "T31-calm", "scenario": "T31", "style": "calm", "text": "不好意思，我刚刚注意到前面路在修，无人车试了几次都过不去，不知道怎么处理。"}
+{"id": "T31-english", "scenario": "T31", "style": "english", "text": "Seriously? We’ve been circling this block for ages trying to get around the roadworks, it's completely useless!"}
+{"id": "T32-short", "scenario": "T32", "style": "short", "text": "喂！喂！车门没关上！车还在那里停着呢！"}
+{"id": "T32-calm", "scenario": "T32", "style": "calm", "text": "不好意思，我刚下车了，车门好像没关上，车还在原地停着呢。"}
+{"id": "T32-english", "scenario": "T32", "style": "english", "text": "Hey, the car door didn’t shut when I got out, and it’s still just sitting there! Could you guys take a look?"}
+{"id": "T33-short", "scenario": "T33", "style": "short", "text": "这到底怎么回事？！一直在这儿转圈圈，怎么还没到啊！"}
+{"id": "T33-calm", "scenario": "T33", "style": "calm", "text": "不好意思，我有点困惑。我已经按系统导航到的地址了，但是车辆一直在这个街区绕圈，到现在都还没能到达目的地。请问有什么情况吗？"}
+{"id": "T33-english", "scenario": "T33", "style": "english", "text": "Hey, this is getting really annoying, the car just keeps going in circles and I'm nowhere near my destination!"}
+{"id": "T34-short", "scenario": "T34", "style": "short", "text": "怎么回事啊！说好的两分钟到，我等了整整二十分钟了，一点消息都没有！"}
+{"id": "T34-calm", "scenario": "T34", "style": "calm", "text": "不好意思，我叫服务台，请问我现在的位置是哪里？我之前预定的无人出租车预计两分钟到，可是我已经等了二十分钟了，想确认一下车辆的当前情况。”} 车辆上没司机，我有点担心。”} 再次感谢！"}
+{"id": "T34-english", "scenario": "T34", "style": "english", "text": "Seriously?! The app said it was two minutes away like 20 minutes ago, this is ridiculous."}
+{"id": "T35-short", "scenario": "T35", "style": "short", "text": "喂，我怎么取消行程啊？现在打死都改不了，这到底怎么回事？！"}
+{"id": "T35-calm", "scenario": "T35", "style": "calm", "text": "不好意思，我这边临时有点事情，需要改一下目的地，但是手机上好像改不了，请问可以帮我一下吗？"}
+{"id": "T35-english", "scenario": "T35", "style": "english", "text": "Hey, I need to change my destination, but I can’t do it on my phone – it’s not letting me. Can you please help me sort this out?"}
+{"id": "T36-short", "scenario": "T36", "style": "short", "text": "喂！后备箱怎么打不开啊！我行李拿不出来，而且我还在外面等着，时间要没了！"}
+{"id": "T36-english", "scenario": "T36", "style": "english", "text": "Hey, the trunk isn't opening at all! I'm outside and I'm seriously running late, can you please sort this out ASAP?"}
+{"id": "T37-short", "scenario": "T37", "style": "short", "text": "我！我耳机掉在上次坐的车里了，怎么办？我急死了！"}
+{"id": "T37-calm", "scenario": "T37", "style": "calm", "text": ":: Здравствуйте,客服。我上周早上从XX地点到XX地点坐了无人出租车，车牌号是XXX。我今天才想起，我把耳机忘在车里了，希望你们能帮我找找。谢谢。"}
+{"id": "T37-english", "scenario": "T37", "style": "english", "text": "Hey, I think I left my headphones in one of your cars from this morning – the one I took to the station. Could you guys check and let me know if you find them?"}
+{"id": "T38-calm", "scenario": "T38", "style": "calm", "text": ";客服您好，我今天乘坐的无人出租车订单号是[订单号]，行驶里程是[里程数]，总费用是[费用数]，但是账单上多扣除了一次费用，大概是[费用金额]，我不太明白是怎么回事，想麻烦您帮我退回这部分费用谢谢。"}
+{"id": "T38-english", "scenario": "T38", "style": "english", "text": "Hey, I just noticed I've been charged twice for this ride - can you please look into that and sort out a refund?"}
+{"id": "T39-short", "scenario": "T39", "style": "short", "text": "这车怎么还没暖和起来啊！我好冷啊！"}
+{"id": "T36-calm", "scenario": "T36", "style": "calm", "text": "您好，我有点着急，我刚才想从后备箱拿行李，但是后备箱好像打不开，我一个人没办法打开，请问有什么办法可以解决一下？"}
+{"id": "T39-english", "scenario": "T39", "style": "english", "text": "Hey, could you please turn up the heat a bit in here? It's getting a little chilly!"}
+{"id": "T40-short", "scenario": "T40", "style": "short", "text": "喂！车里能吃东西吗？我有点饿了，能不能允许我吃点东西啊？"}
+{"id": "T40-calm", "scenario": "T40", "style": "calm", "text": "不好意思，想问一下，车里允许吃东西吗？"}
+{"id": "T40-english", "scenario": "T40", "style": "english", "text": "Hey, can I actually eat in the car? Just wondering if it’s okay, thanks!"}
+{"id": "T41-short", "scenario": "T41", "style": "short", "text": "客服，明天早上六点有车吗？我得去赶个班！"}
+{"id": "T41-calm", "scenario": "T41", "style": "calm", "text": "您好，我想确认一下，明天早上六点左右，是否有无人出租车可以预定？谢谢。"}
+{"id": "T41-english", "scenario": "T41", "style": "english", "text": "Hey, just wondering if there’s a car available for me to book tomorrow morning around 6am?"}
+{"id": "T42-short", "scenario": "T42", "style": "short", "text": "怎么回事啊！我需要一张发票，可是车里没司机啊！"}
+{"id": "T42-calm", "scenario": "T42", "style": "calm", "text": "您好，我想申请一下开发票，请问有什么需要提供的吗？"}
+{"id": "T42-english", "scenario": "T42", "style": "english", "text": "Hey, can I get a receipt for this ride, please? It just seems a little strange with no driver in the car."}
+{"id": "T43-short", "scenario": "T43", "style": "short", "text": "这车怎么回事儿？它怎么知道红绿灯呀？"}
+{"id": "T43-calm", "scenario": "T43", "style": "calm", "text": "你好，我最近乘坐过几次无人出租车，想问一下，车辆是怎么识别红绿灯的呢？有点好奇，想了解一下技术原理。"}
+{"id": "T43-english", "scenario": "T43", "style": "english", "text": "Hey, just wondering – how does the car actually *see* the traffic lights? It's pretty wild, isn't it?"}
+{"id": "T44-short", "scenario": "T44", "style": "short", "text": "这什么情况啊！车里这么脏？垃圾还在，座位也脏！这到底是怎么回事啊！"}
+{"id": "T44-english", "scenario": "T44", "style": "english", "text": "Hey, just wanted to say the seat was a little dirty and there was some trash left over from the last passenger – could you guys maybe do a quick wipe down and tidy up?"}
+{"id": "T45-short", "scenario": "T45", "style": "short", "text": "你们这是啥玩意儿啊！车开得好可怕啊，一辆车都没有司机，我感觉要撞车了！"}
+{"id": "T45-calm", "scenario": "T45", "style": "calm", "text": "我刚刚想说这辆车开得特别稳，感觉很舒服。只是…我注意到车里真的没有司机，有点担心。"}
+{"id": "T45-english", "scenario": "T45", "style": "english", "text": "Hey, this car is driving so smoothly, it's actually really impressive – like, it's super steady!"}
+{"id": "T46-short", "scenario": "T46", "style": "short", "text": "喂，能把我家狗狗带上吗？我超着急的！"}
+{"id": "T46-calm", "scenario": "T46", "style": "calm", "text": "您好，打扰一下。我想问一下，如果我带一只小狗坐这辆无人出租车可以吗？  我希望不会给车辆带来任何问题。"}
+{"id": "T46-english", "scenario": "T46", "style": "english", "text": "Hey, is it okay to bring my little dog in the car? Just wondering if it's allowed."}
+{"id": "T47-short", "scenario": "T47", "style": "short", "text": "喂，打扰一下，我该不会要等一万年吧？能告诉我大概几点到吗？"}
+{"id": "T47-calm", "scenario": "T47", "style": "calm", "text": "+ 您的无人出租车预计还会在30分钟左右到达，请耐心等待。"}
+{"id": "T47-english", "scenario": "T47", "style": "english", "text": "Hey, just wondering if you guys have a rough ETA for me? No worries if you don't, just trying to plan my evening."}
+{"id": "T48-short", "scenario": "T48", "style": "short", "text": "怎么办！我急了，要换个手机号，怎么操作？"}
