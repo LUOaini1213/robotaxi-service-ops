@@ -6,7 +6,7 @@
 
 ![求助排队台截图](docs/img/desk.png)
 
-双击 [index.html](index.html) 就能用，不需要联网。
+打开[在线网页](https://luoaini1213.github.io/robotaxi-service-ops/)，或者下载后双击 [index.html](index.html)，不需要联网。
 
 ## 1. 官方数据里看到什么
 
