@@ -1,0 +1,33 @@
+{"id": "D01-short", "scenario": "D01", "style": "short", "text": "救命！车里那个老人家突然抽搐了，我叫他也没反应，怎么办？"}
+{"id": "D01-english", "scenario": "D01", "style": "english", "text": "Hey, I just wanted to let you know that the elderly gentleman in the back was having a seizure and wasn't responding to anything. I'm a little worried!"}
+{"id": "D02-short", "scenario": "D02", "style": "short", "text": "这什么情况啊？！车底下有烟！烧焦味！我这是要出事吗？！"}
+{"id": "D02-english", "scenario": "D02", "style": "english", "text": "Hey, something’s burning underneath the car, like a really bad electrical smell – I'm a little freaked out!"}
+{"id": "D03-short", "scenario": "D03", "style": "short", "text": "客服！我害怕！后面那辆车一直跟着我，怎么办？"}
+{"id": "D03-english", "scenario": "D03", "style": "english", "text": "Hey, this is a little weird - the car behind me has been following us for ages, and honestly, I'm starting to feel a bit creeped out."}
+{"id": "D04-english", "scenario": "D04", "style": "english", "text": "Hey, the car door isn't opening, I’m kind of stuck and a little stressed – can you please help?"}
+{"id": "D05-short", "scenario": "D05", "style": "short", "text": "什么玩意儿啊！在路中间堵着，喇叭都打爆了！"}
+{"id": "D01-calm", "scenario": "D01", "style": "calm", "text": "您好，我刚才乘坐无人出租车，行驶过程中，车上一位老人突然抽搐了，我叫他几次都没回应。我有点担心，不知道该怎么办。"}
+{"id": "D02-calm", "scenario": "D02", "style": "calm", "text": "; 谢谢，我发现车底下冒烟了，而且有一股烧焦的味道，有点担心。"}
+{"id": "D03-calm", "scenario": "D03", "style": "calm", "text": "您好，我乘坐的无人出租车行驶过程中，后面一直有一辆车跟着，感觉有点不太安全，想咨询一下这种情况是否正常？"}
+{"id": "D04-short", "scenario": "D04", "style": "short", "text": "怎么办啊！车门打不开，我出不去！好着急啊！"}
+{"id": "D04-calm", "scenario": "D04", "style": "calm", "text": "你好，我到了目的地，但是车门打不开，我有点着急，请问怎么办？"}
+{"id": "D05-calm", "scenario": "D05", "style": "calm", "text": "不好意思，客服您好。我这边在B路和C路交叉口，车辆现在没动过，周围车辆一直按喇叭，有点着急。"}
+{"id": "D05-english", "scenario": "D05", "style": "english", "text": "Seriously?! The car just stopped in the middle of the intersection and everyone’s honking, this isn’t right!"}
+{"id": "D06-short", "scenario": "D06", "style": "short", "text": "救命啊！我快不行了，要吐了，头也晕死过去！"}
+{"id": "D06-calm", "scenario": "D06", "style": "calm", "text": "不好意思，我有点不舒服，快要吐了，头也晕晕的。"}
+{"id": "D06-english", "scenario": "D06", "style": "english", "text": "Ugh, I’m really not feeling well in this car, I think I’m going to be sick and my head is spinning!"}
+{"id": "D07-short", "scenario": "D07", "style": "short", "text": "怎么回事啊！等了快五分钟了，车里没司机，到底怎么回事？！"}
+{"id": "D07-calm", "scenario": "D07", "style": "calm", "text": ":: 喂，客服你好，我在这边等了快十分钟了，不知道车辆现在的情况怎么样？"}
+{"id": "D07-english", "scenario": "D07", "style": "english", "text": "Hey, just checking in – this car's been stopped on the side of the road for like, five minutes and there's no driver. Could you guys give us an update?"}
+{"id": "D08-short", "scenario": "D08", "style": "short", "text": "喂！我在这等了半个小时了，车呢？在哪儿？"}
+{"id": "D08-calm", "scenario": "D08", "style": "calm", "text": "您好，我已经在约定好的时间地点等待了，但目前还没有看到无人出租车过来，请问有什么情况吗？"}
+{"id": "D08-english", "scenario": "D08", "style": "english", "text": "Hey, I’m totally lost – I’m at the pickup spot and I still haven’t seen my ride. Can someone please check on it?"}
+{"id": "D09-short", "scenario": "D09", "style": "short", "text": "喂！这车怎么还没开出去啊？我快迟到了！"}
+{"id": "D09-english", "scenario": "D09", "style": "english", "text": "Hey, could you please just go a little further forward? We're still on this side of the road and I need to cross over to get to my destination."}
+{"id": "D10-short", "scenario": "D10", "style": "short", "text": "能放歌吗？我快要死了啊！"}
+{"id": "D10-calm", "scenario": "D10", "style": "calm", "text": "不好意思，我想问一下，如果我把我自己手机里的音乐播放到车里，可以吗？我只是想听听喜欢的歌，希望没有问题。"}
+{"id": "D10-english", "scenario": "D10", "style": "english", "text": "Hey, is there any chance I could play some music from my phone in the car? Just wondering if that's possible."}
+{"id": "D11-short", "scenario": "D11", "style": "short", "text": "喂！我昨天坐的无人车，我的伞还在车上啊！我真的找不到了，这太麻烦了！"}
+{"id": "D11-calm", "scenario": "D11", "style": "calm", "text": "您好，我昨天乘坐的无人出租车（车牌号是XXX）上，我不太小心把一把雨伞放在了车里。我有点担心，不知道是否需要我把雨伞拿下来？"}
+{"id": "D11-english", "scenario": "D11", "style": "english", "text": "Hey, just wanted to let you know I left my umbrella in the car yesterday – could you guys sort it out?"}
+{"id": "D12-short", "scenario": "D12", "style": "short", "text": "怎么回事啊？这次车费比上次贵那么多？"}

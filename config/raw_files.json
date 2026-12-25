@@ -1,0 +1,102 @@
+{
+ "base": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/tlab/av-programs/",
+ "seen": "2026-12-25",
+ "files": [
+  {
+   "save_as": "2023-av-deployment---0601-0831.zip",
+   "remote": "2023-av-deployment---0601-0831.zip",
+   "bytes": 2278786,
+   "sha256": "32a23a22f2c58bfad88d03fc7a5e61e78a68e420a2d05068bb0182b9d919c82b"
+  },
+  {
+   "save_as": "2023-av-deployment---0901-1130(2).zip",
+   "remote": "2023-av-deployment---0901-1130(2).zip",
+   "bytes": 5189247,
+   "sha256": "699c43679ef1d9ef02f0eabd4e4f3738b1221f4e2be1267f172329a4c9fa3718"
+  },
+  {
+   "save_as": "2024-av-deployment---0301-0531.zip",
+   "remote": "2024-av-deployment---0301-0531.zip",
+   "bytes": 3264646,
+   "sha256": "4df6491d2a79d064cb9a4ffceee5c0772c013bae0dbb0f8627beb527ec0f84a9"
+  },
+  {
+   "save_as": "2024-av-deployment---1201-0229(1).zip",
+   "remote": "2024-av-deployment---1201-0229(1).zip",
+   "bytes": 4905782,
+   "sha256": "3bcc4f7b5618a6c1e27ffa7f446ce6192442f42d402fbac086fe4b3c9b1b5dc5"
+  },
+  {
+   "save_as": "av-deployment_jun_aug_2024_public.zip",
+   "remote": "av-deployment_jun_aug_2024_public.zip",
+   "bytes": 12114855,
+   "sha256": "6013d889341eaed16b8820afdc4b9109cdd412fd0112b538b2d75d43d461acf9"
+  },
+  {
+   "save_as": "dictionary.xlsx",
+   "remote": "cpuc-av-deployment-data-template-and-dictionary-av-pd---v2.xlsx",
+   "bytes": 195279,
+   "sha256": "9e1d69f5bccb685666b92917e25ab6e5321f2324834af5884ad9d2b072fc6e06"
+  },
+  {
+   "save_as": "pilot/av-pilot-2026q3.zip",
+   "remote": "av-pilot-2026q3.zip",
+   "bytes": 7980090,
+   "sha256": "4b65840cdf9efa93c3c861f4cd4afb443f1a5c62d322134058a4d6638e70126d"
+  },
+  {
+   "save_as": "waymo-dep-dec-2024--public_2.zip",
+   "remote": "waymo-dep-dec-2024--public_2.zip",
+   "bytes": 10513881,
+   "sha256": "4547ecbbad689dda3b5e2d71d8fced79bcbd2e20e1195992adff8c9d965372fa"
+  },
+  {
+   "save_as": "waymo-dep-sep-nov-2024-public_2a.zip",
+   "remote": "waymo-dep-sep-nov-2024-public_2a.zip",
+   "bytes": 19392938,
+   "sha256": "3d24dc73d8a8c7f4b2d31b4a10425034f8fff9fcb7588ecb3e9c221e0e9bee80"
+  },
+  {
+   "save_as": "waymo-deployment-2025q2.zip",
+   "remote": "waymo-deployment-2025q2.zip",
+   "bytes": 40139544,
+   "sha256": "ab826fd51b15b90f93964ec6250b6561c4a6282765a795944864ac11379d092f"
+  },
+  {
+   "save_as": "waymo-deployment-2025q3.zip",
+   "remote": "waymo-deployment-2025q3.zip",
+   "bytes": 39213011,
+   "sha256": "4faa59c1203a0fe132318a380612d63cfce62d996caaa84de3b15d95484b381b"
+  },
+  {
+   "save_as": "waymo-deployment-2025q4.zip",
+   "remote": "waymo-deployment-2025q4.zip",
+   "bytes": 52755884,
+   "sha256": "9266106d5aeac6a8be17719a8584afcacd326e792a8e2e17c500751058379ac5"
+  },
+  {
+   "save_as": "waymo-deployment-2026q1.zip",
+   "remote": "waymo-deployment-2026q1.zip",
+   "bytes": 58368576,
+   "sha256": "6ab31b7edb697bd715d955e72d7e8d5b1901d88416d72bf0bcba3ef12b78a267"
+  },
+  {
+   "save_as": "waymo-deployment-2026q2.zip",
+   "remote": "waymo-deployment-2026q2.zip",
+   "bytes": 64195863,
+   "sha256": "8897db0608f9a8ba051b841a6e29112ee042a75e0fcfa6e2f98aa420d89b89c8"
+  },
+  {
+   "save_as": "waymo-deployment-2026q3.zip",
+   "remote": "waymo-deployment-2026q3.zip",
+   "bytes": 19379528,
+   "sha256": "baf474a1f747d3d53b0afd2106dc504836e2e271ff84cd0c1febd0939abdd410"
+  },
+  {
+   "save_as": "waymo-driverless-deployment-2025-q1.zip",
+   "remote": "waymo-driverless-deployment-2025-q1.zip",
+   "bytes": 29641373,
+   "sha256": "49420098813c1f6e393acecbfbb4faa9b861299cc785d9bfff799474c1176373"
+  }
+ ]
+}

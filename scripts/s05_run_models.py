@@ -6,6 +6,7 @@ import csv
 import json
 import pathlib
 import sys
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -14,6 +15,7 @@ from robotaxi_ops.triage import RULES, decide  # noqa: E402
 
 
 def main(split):
+    start = time.time()
     sc = {r["id"]: r for r in csv.DictReader(open(ROOT / "config/scenarios.csv", encoding="utf-8"))}
     path = ROOT / f"data/model_{split}.jsonl"
     done = {json.loads(x)["id"] for x in path.read_text(encoding="utf-8").splitlines()} if path.exists() else set()
@@ -22,6 +24,8 @@ def main(split):
             m = json.loads(line)
             if m["id"] in done:
                 continue
+            if time.time() - start > 520:  # 一次最多占大模型约 9 分钟，下次接着跑
+                sys.exit(3)
             st = RULES["states"][sc[m["scenario"]]["state"]]
             facts, s1 = llm.extract_facts(m["text"], st)
             lone, s2 = llm.level_only(m["text"], st)

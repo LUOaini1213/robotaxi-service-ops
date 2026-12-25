@@ -1,0 +1,86 @@
+[
+ {
+  "id": "cpuc_reports",
+  "title": "加州公用事业委员会：自动驾驶载客季度报表",
+  "url": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting",
+  "used_for": "订单、里程、停车、投诉的原始表和数据字典",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "cpuc_use",
+  "title": "同一机构的网站使用条件",
+  "url": "https://www.cpuc.ca.gov/about-cpuc/conditions-of-use",
+  "used_for": "一般信息属公有领域，可依法分发或复制；个别受版权保护的内容除外",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "cpuc_rule",
+  "title": "该委员会 2024 年 11 月决定 D.24-11-002",
+  "url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M546/K031/546031802.PDF",
+  "used_for": "停车事件的定义：车停下、没有外面帮助走不了、超过规定时间；逐条上报的门槛是 2 分钟",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "agents_70",
+  "title": "媒体报道运营商 A 致参议员的信",
+  "url": "https://www.yahoo.com/news/articles/waymo-defends-remote-assistance-workers-215835600.html",
+  "used_for": "同一时刻约 70 名远程协助人员在岗，车队约 3,000 辆；只读到搜索摘要，没读到原信",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "agents_cruise",
+  "title": "媒体报道另一家运营商 2023 年的说法",
+  "url": "https://www.nbcbayarea.com/news/business/money-report/cruise-confirms-robotaxis-rely-on-human-assistance-every-four-to-five-miles/3363333/",
+  "used_for": "约每 15 至 20 辆车 1 名远程协助人员；公司自报，只读到搜索摘要",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "no_disclosure",
+  "title": "媒体报道参议员调查结果（2026 年 3 月）",
+  "url": "https://techcrunch.com/2026/03/31/robotaxi-companies-refuse-to-say-how-often-their-avs-need-remote-help/",
+  "used_for": "七家公司都没有直接回答多久需要一次远程协助",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "sg_weather",
+  "title": "新加坡气象署：新加坡气候",
+  "url": "https://www.weather.gov.sg/climate-climate-of-singapore/",
+  "used_for": "年均降雨 2,113.3 毫米，约 171 天有雨；月平均最高气温 30.5 至 32.4 摄氏度",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "sg_av",
+  "title": "新加坡陆路交通管理局：自动驾驶车辆",
+  "url": "https://www.lta.gov.sg/content/ltagov/en/industry_innovations/technologies/autonomous_vehicles.html",
+  "used_for": "上路前的安全评估步骤、远程运营评估、车上数据记录仪、第三方责任险",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "sg_left",
+  "title": "新加坡道路交通规则",
+  "url": "https://sso.agc.gov.sg/SL/RTA1961-R20",
+  "used_for": "车辆通常在道路中线和左边缘之间行驶；只读到搜索摘要，用前要核对现行版本",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "sg_995",
+  "title": "新加坡民防部队：紧急短信服务",
+  "url": "https://scdf.gov.sg/home/about-us/information-on-ems/sms-70995-emergency-service",
+  "used_for": "火警和救护打 995，或发短信到 70995",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "sg_999",
+  "title": "新加坡警察部队：紧急短信号码更改",
+  "url": "https://www.police.gov.sg/media-hub/news/2024/09/20240927_change_of_police_emergency_sms_sender_id_from_71999_to_70999",
+  "used_for": "报警打 999；不方便说话时发短信到 70999",
+  "seen": "2026-12-25"
+ },
+ {
+  "id": "rain",
+  "title": "IEEE Spectrum：新加坡测试场模拟暴雨",
+  "url": "https://spectrum.ieee.org/at-singapores-autonomous-vehicle-test-center-selfdriving-cars-battle-fake-monsoons",
+  "used_for": "雨滴会让传感器误报障碍物，雨雾会让摄像头画面变糊；文章较早，只读到搜索摘要",
+  "seen": "2026-12-25"
+ }
+]

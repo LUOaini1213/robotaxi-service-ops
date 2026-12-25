@@ -18,8 +18,16 @@ def chat(model, system, user, schema, temperature=0, seed=7, max_tokens=300):
         body.pop("think")
     req = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
     t = time.time()
-    with urllib.request.urlopen(req, timeout=120) as r:
-        raw = json.load(r)["message"]["content"]
+    for tries in range(4):  # 显存紧张时服务偶尔报 500，歇一会儿再试
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                raw = json.load(r)["message"]["content"]
+            break
+        except OSError:
+            if tries == 3:
+                raise
+            time.sleep(8)
+            t = time.time()
     try:
         out = json.loads(raw)
     except json.JSONDecodeError:
@@ -33,11 +41,13 @@ def state_text(state):
 
 def extract_facts(text, state):
     keys = RULES["facts"]
-    schema = {"type": "object", "properties": {k: {"type": "boolean"} for k in keys}, "required": list(keys)}
-    system = ("你在无人出租车的求助中心听乘客说话。逐条判断下面的情况有没有发生，发生填 true，没有或看不出填 false。"
+    schema = {"type": "object", "properties": {"happened": {"type": "array", "items": {"type": "string", "enum": list(keys)}, "maxItems": 5}},
+              "required": ["happened"]}
+    system = ("你在无人出租车的求助中心听乘客说话。从下面的情况里挑出已经发生的，把代号列出来；都没有就给空列表。"
               "乘客说得很客气、很轻描淡写时，按事情本身判断，不按语气。不要猜没有说到的事。\n"
               + "\n".join(f"{k}：{v['ask']}" for k, v in keys.items()))
-    return chat(MODEL, system, f"{state_text(state)}\n乘客说：{text}", schema)
+    out, sec = chat(MODEL, system, f"{state_text(state)}\n乘客说：{text}", schema, max_tokens=80)
+    return ({k: k in out["happened"] for k in keys} if out and isinstance(out.get("happened"), list) else None), sec
 
 
 def level_only(text, state):
@@ -48,7 +58,7 @@ def level_only(text, state):
               "2：还没到生命危险，但拖下去可能出事：乘客感到人身不安全、想下车却下不去、车停在要害位置、身体不舒服、没有大人陪的孩子。\n"
               "3：行程卡住了，没有危险：车不走、找不到车、下错地方、上下车要人帮忙。\n"
               "4：咨询、失物、费用、建议。")
-    return chat(MODEL, system, f"{state_text(state)}\n乘客说：{text}", schema)
+    return chat(MODEL, system, f"{state_text(state)}\n乘客说：{text}", schema, max_tokens=20)
 
 
 def draft_reply(text, state):

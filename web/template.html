@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无人出租车运营分析与求助排队原型</title>
+<style>
+:root{--ink:#0b0b0b;--sub:#52514e;--line:#e1e0d9;--page:#f9f9f7;--card:#fcfcfb;--blue:#2a78d6;--gray:#c3c2b7;--l1:#d03b3b;--l2:#ec835a;--l3:#fab219;--l4:#c3c2b7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+main,header{max-width:1080px;margin:auto;padding:0 16px}
+header{padding-top:24px}h1{font-size:24px;line-height:1.3;margin:0 0 8px}h2{font-size:18px;margin:24px 0 8px}h3{font-size:15px;margin:0 0 6px}
+p{margin:6px 0}.sub{color:var(--sub);font-size:13.5px}
+nav{display:flex;gap:4px;margin:16px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{border:0;background:none;padding:10px 12px;font:inherit;color:var(--sub);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--blue)}
+section{display:none;padding-bottom:40px}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px}
+.num{font-size:28px;font-weight:600;line-height:1.2}
+button.b{font:inherit;border:1px solid var(--gray);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;min-height:38px}
+button.b.main{background:#184f95;border-color:#184f95;color:#fff}button.b:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #86b6ef}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.item{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-left:6px solid var(--l4);border-radius:6px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.item[data-l="1"]{border-left-color:var(--l1)}.item[data-l="2"]{border-left-color:var(--l2)}.item[data-l="3"]{border-left-color:var(--l3)}
+.item.sel{box-shadow:0 0 0 2px var(--blue)}.item b{margin-right:6px}
+textarea,select{font:inherit;width:100%;padding:8px;border:1px solid var(--gray);border-radius:6px;background:#fff}select{width:auto;max-width:100%}
+.warn{background:#fff4e5;border:1px solid #f3cf9b;border-radius:6px;padding:8px 10px;margin:8px 0}
+ul{margin:6px 0;padding-left:20px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--sub)}.scroll{overflow-x:auto}
+svg{width:100%;height:auto;display:block}svg text{font-size:12px;fill:var(--sub)}
+#tip{position:fixed;display:none;background:#fff;border:1px solid var(--gray);border-radius:6px;padding:6px 9px;font-size:13px;pointer-events:none;z-index:9;box-shadow:0 2px 8px #0002}
+a{color:#184f95}@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+<h1>无人出租车：乘客等在哪、车停在哪、求助先处理哪个</h1>
+<p class="sub">官方公开数据算运营情况；求助语句和乘客都是虚构的；人手仿真里有几个数是假设。作者 Wenjie Luo。本页不联网也能用。</p>
+<nav role="tablist" id="nav"></nav>
+</header>
+<main>
+<section id="desk">
+<p>你是远程协助人员。左边是同时进来的求助，点一条，右边会写清该做什么、能说什么。等级由写死的规则决定，大模型只负责听懂话和起草回复。</p>
+<div class="row"><button class="b" id="sort"></button><button class="b" id="more">再来三条求助</button><button class="b" id="reset">重新开始</button></div>
+<div class="desk"><div><div id="list"></div>
+<div class="card"><h3>自己写一条试试</h3><textarea id="mine" rows="2" aria-label="求助内容" placeholder="例如：车停在路口不动了"></textarea>
+<div class="row"><select id="st" aria-label="车辆状态"></select><button class="b" id="add">放进队里</button></div>
+<p class="sub">网页里没有接大模型，自己写的这条只用规则判断；规则没认出来的说法会排得偏后。</p></div></div>
+<div class="card" id="detail" aria-live="polite"></div></div>
+<h2>处理记录</h2><ul id="log" class="sub"><li>还没有处理。</li></ul>
+</section>
+<section id="data"></section><section id="eval"></section><section id="sim"></section><section id="about"></section>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*DATA*/;
+/*TRIAGE*/
+const $ = s => document.querySelector(s), R = D.rules, esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (x, d = 1) => (x * 100).toFixed(d) + "%", n = x => Number(x).toLocaleString("en-US");
+const tabs = {desk: "处理求助", data: "官方数据", eval: "考试结果", sim: "人手够不够", about: "怎么做的"};
+$("#nav").innerHTML = Object.entries(tabs).map(([k, v]) => `<button role="tab" data-t="${k}">${v}</button>`).join("");
+function show(t) { for (const k in tabs) { $("#" + k).classList.toggle("on", k === t); $(`[data-t=${k}]`).setAttribute("aria-selected", k === t); } }
+$("#nav").onclick = e => e.target.dataset.t && show(e.target.dataset.t);
+
+// ---- 处理求助 ----
+let queue, next, sel, byLevel, clock, logs;
+function push(c) {
+  const d = decide(c.text, c.state, c.facts, R);
+  clock += 1;
+  const it = {...c, ...d, t: clock, human: false, edited: null};
+  it.car = c.car || "车 " + (100 + clock * 7);
+  let draft = R.templates[d.level], src = "固定话术";
+  if (d.level >= 3 && c.draft) { const bad = checkReply(c.draft, R); if (bad.length) src = "固定话术（大模型草稿被拦下：" + bad.join("；") + "）"; else { draft = c.draft; src = "大模型草稿"; } }
+  it.reply = draft; it.src = src; queue.push(it); return it;
+}
+function more(k) { for (let i = 0; i < k; i++) push(D.demo[next++ % D.demo.length]); }
+function sorted() { return [...queue].sort((a, b) => byLevel ? a.level - b.level || a.t - b.t : a.t - b.t); }
+function reset() { queue = []; next = 0; sel = null; byLevel = true; clock = 0; logs = []; more(7); sel = sorted()[0]; draw(); }
+function log(s) { logs.unshift(s); }
+function draw() {
+  $("#sort").textContent = byLevel ? "现在：按紧急程度排（点这里换成先到先处理）" : "现在：先到先处理（点这里换成按紧急程度排）";
+  $("#list").innerHTML = sorted().map(q => `<button class="item ${q === sel ? "sel" : ""}" data-l="${q.level}" data-t="${q.t}"><b>${q.level} ${R.levels[q.level]}</b>第 ${q.t} 个到 · ${esc(q.car)} · ${esc(q.state.name)}<br>${esc(q.text)}</button>`).join("") || "<p>队里没有求助了。</p>";
+  $("#log").innerHTML = logs.map(x => `<li>${esc(x)}</li>`).join("") || "<li>还没有处理。</li>";
+  detail();
+}
+function detail() {
+  const q = sel, el = $("#detail");
+  if (!q) { el.innerHTML = "<p>选一条求助。</p>"; return; }
+  const text = q.edited ?? q.reply;
+  el.innerHTML = `<h3>${q.level} ${R.levels[q.level]} · ${esc(q.car)}</h3><p>“${esc(q.text)}”</p>
+  <p class="sub">车辆：${esc(q.state.name)}，已停 ${q.state.stopped_sec} 秒${q.state.collision ? "，感到碰撞" : ""}</p>
+  <p><b>该做什么：</b>${esc(q.must)}</p>
+  <p><b>为什么是这一级：</b></p><ul>${q.hits.map(h => `<li>${esc(h[2])}<span class="sub">（${h[1][0] === "S" ? "车辆状态规则" : h[1][0] === "W" ? "用词规则" : "大模型听出来的"}，指向等级 ${h[0]}）</span></li>`).join("") || "<li>没有命中任何规则，按一般处理</li>"}</ul>
+  ${q.level <= 2 ? `<div class="row"><button class="b main" id="human" ${q.human ? "disabled" : ""}>${q.human ? "真人已接手" : "我来接手，先通话"}</button>${q.level === 1 ? `<button class="b" id="police" ${q.human && !q.police ? "" : "disabled"}>${q.police ? "已记下：真人报了警" : "记下：我已报警或叫救护车"}</button>` : ""}</div>` : ""}
+  <p><b>建议说：</b><span class="sub">${esc(q.src)}</span></p><textarea id="reply" rows="3" aria-label="回复内容">${esc(text)}</textarea>
+  <div id="block"></div><div class="row"><button class="b main" id="send">看过了，确认发送</button>
+  <select id="lv" aria-label="改等级">${[1, 2, 3, 4].map(l => `<option value="${l}" ${l === q.level ? "selected" : ""}>等级 ${l} ${R.levels[l]}</option>`).join("")}</select></div>
+  <p class="sub">这是演示，点发送不会真的发出去。等级可以由人改，改动会记下来。</p>`;
+  const gate = () => { const w = canSend(q, $("#reply").value, R); $("#send").disabled = !!w.length; $("#block").innerHTML = w.length ? `<div class="warn">现在不能发：${w.map(esc).join("；")}</div>` : ""; };
+  $("#reply").oninput = () => { q.edited = $("#reply").value; gate(); }; gate();
+  if ($("#human")) $("#human").onclick = () => { q.human = true; log(`${q.car}：真人接手`); draw(); };
+  if ($("#police")) $("#police").onclick = () => { q.police = true; log(`${q.car}：真人报警或叫了救护车（由人点选记录）`); draw(); };
+  $("#send").onclick = () => { if (canSend(q, $("#reply").value, R).length) return; log(`${q.car}：等级 ${q.level}，人确认后发出“${$("#reply").value}”`); queue = queue.filter(x => x !== q); sel = sorted()[0] || null; draw(); };
+  $("#lv").onchange = e => { const l = +e.target.value; log(`${q.car}：人把等级从 ${q.level} 改成 ${l}`); q.level = l; q.must = R.actions[l].must; if (l <= 2) { q.reply = R.templates[l]; q.src = "固定话术"; q.edited = null; } draw(); };
+}
+$("#list").onclick = e => { const b = e.target.closest(".item"); if (b) { sel = queue.find(q => q.t === +b.dataset.t); draw(); if (innerWidth < 760) $("#detail").scrollIntoView({behavior: "smooth"}); } };
+$("#sort").onclick = () => { byLevel = !byLevel; draw(); }; $("#more").onclick = () => { more(3); draw(); }; $("#reset").onclick = reset;
+$("#st").innerHTML = Object.entries(R.states).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+$("#add").onclick = () => { const t = $("#mine").value.trim(); if (!t) { $("#mine").focus(); return; } sel = push({text: t, state: R.states[$("#st").value], facts: null, draft: null}); $("#mine").value = ""; draw(); };
+
+// ---- 图 ----
+function bars(rows, {key, val, fmt, tip, every = 1}) {
+  const W = 520, H = 190, L = 8, B = 24, T = 22, w = (W - 2 * L) / rows.length, max = Math.max(...rows.map(val)), bw = Math.min(24, w - 2);
+  const hi = rows.reduce((a, r, i) => val(r) > val(rows[a]) ? i : a, 0);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${L}" x2="${W - L}" y1="${H - B}" y2="${H - B}" stroke="#c3c2b7"/>` + rows.map((r, i) => {
+    const h = Math.max(1, (H - B - T) * val(r) / max), x = L + i * w + (w - bw) / 2, y = H - B - h, q = Math.min(4, h);
+    return `<g data-tip="${esc(tip(r))}"><rect x="${L + i * w}" y="0" width="${w}" height="${H - B}" fill="transparent"/><path d="M${x},${H - B}V${y + q}q0,-${q} ${q},-${q}h${bw - 2 * q}q${q},0 ${q},${q}V${H - B}z" fill="#2a78d6"/>${i === hi || i === 0 || i === rows.length - 1 ? `<text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${fmt(val(r))}</text>` : ""}${i % every === 0 ? `<text x="${x + bw / 2}" y="${H - 7}" text-anchor="middle">${key(r)}</text>` : ""}</g>`;
+  }).join("") + "</svg>";
+}
+function hbars(rows, fmt) {
+  const max = Math.max(...rows.map(r => r[1]));
+  return rows.map(r => `<div data-tip="${esc(r[0] + "：" + fmt(r[1]))}" style="display:grid;grid-template-columns:9.5em 1fr 4.5em;gap:8px;align-items:center;margin:5px 0;font-size:14px"><span>${r[0]}</span><span style="height:14px;border-radius:0 4px 4px 0;background:#2a78d6;width:${Math.max(.6, r[1] / max * 100)}%"></span><span>${fmt(r[1])}</span></div>`).join("");
+}
+document.addEventListener("pointermove", e => { const g = e.target.closest && e.target.closest("[data-tip]"), t = $("#tip"); if (!g) { t.style.display = "none"; return; } t.textContent = g.dataset.tip; t.style.display = "block"; t.style.left = Math.min(e.clientX + 12, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = e.clientY + 14 + "px"; });
+const card = (v, l) => `<div class="card"><div class="num">${v}</div><div class="sub">${l}</div></div>`;
+const table = (h, rows) => `<div class="scroll"><table><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const more_ = (t, h) => `<details><summary>看表格</summary>${h}</details>`;
+
+// ---- 官方数据 ----
+const A = D.stats.operator_a, B = D.stats.operator_b, S = B.stops, lastQ = A.quarters.at(-1), am = A.months;
+$("#data").innerHTML = `<h2>运营商 B：免费试运营，车上没有安全员（2026 年 7–9 月）</h2>
+<p class="sub">Zoox 的公开报表，旧金山湾区。这一份表里时间没有被遮住，所以能算等待。${n(B.rows)} 行订单里有 ${n(B.rows_redacted)} 行结果被遮住，下面只算看得见的 ${n(B.completed)} 单已完成订单，没等到车的人不在里面。</p>
+<div class="grid">${card(B.wait_min.total.p50.toFixed(1) + " 分钟", "从叫车到上车，一半的人等得比这久")}${card(pct(B.wait_min.over_30min_share), "的已完成订单等了 30 分钟以上")}${card(S.per_100_completed.toFixed(1) + " 次", "每 100 单里，车停住 2 分钟以上、要外面帮忙才走的次数")}${card(pct(S.flags["占住行车道"] / S.visible, 0), "的停车占住了行车道")}</div>
+<div class="grid" style="margin-top:12px"><div class="card"><h3>等车时间的中位数，按叫车钟点（分钟）</h3>${bars(B.by_hour, {key: r => r.hour + "时", val: r => r.wait_p50, fmt: x => x.toFixed(0), tip: r => `${r.hour} 时：中位数 ${r.wait_p50} 分钟，每 10 人里等最久的 1 人超过 ${r.wait_p90} 分钟，${n(r.rides)} 单`, every: 2})}</div>
+<div class="card"><h3>每 100 单停住几次，按钟点</h3>${bars(B.by_hour, {key: r => r.hour + "时", val: r => r.stops / r.rides * 100, fmt: x => x.toFixed(1), tip: r => `${r.hour} 时：${r.stops} 次停住，${n(r.rides)} 单`, every: 2})}</div>
+<div class="card"><h3>停住时占了哪里（一次可以占多处）</h3>${hbars(Object.entries(S.flags), x => n(x) + " 次")}<p class="sub">共 ${n(S.visible)} 次看得见细节的停车。“占住”不等于别人过不去。</p></div>
+<div class="card"><h3>停了多久</h3><p>中位数 ${S.minutes.p50} 分钟；每 10 次里最久的 1 次超过 ${S.minutes.p90} 分钟；最长 ${S.minutes.max} 分钟。</p><p>${S.started_while_another_stopped} 次发生时，已经有别的车停着；最多同时停了 ${S.max_at_once} 辆。</p><p class="sub">这张表只收停 2 分钟以上的，短的不在里面，所以中位数偏大。</p></div></div>
+${more_("", table(["钟点", "已完成订单", "等车中位数", "等得最久的一成", "停住次数"], B.by_hour.map(r => [r.hour + " 时", n(r.rides), r.wait_p50, r.wait_p90, r.stops])))}
+${B.by_zip.length ? `<h2>不同上车地点等多久（运营商 B）</h2>` + table(["邮编", "已完成订单", "中位数（分钟）", "等得最久的一成（分钟）"], B.by_zip.map(r => [r.zip, n(r.rides), r.wait_p50, r.wait_p90])) : ""}
+<h2>运营商 A：正式收费运营（加州）</h2>
+<p class="sub">Waymo 的公开报表。订单时间被遮住，所以算不了等车时间。两家业务阶段不同，不能放在一起比。</p>
+<div class="grid">${card(n(am.at(-1).trips), am.at(-1).month + " 一个月完成的订单")}${card(pct(am.at(-1).empty_share), "的里程没有载客，同一个月")}${card(pct(lastQ.passenger / lastQ.requests), "的叫车被乘客自己取消，" + lastQ.quarter)}${card(n(am.at(-1).wav_fleet) + " 辆", "自家车队里能上电动轮椅的车")}</div>
+<div class="grid" style="margin-top:12px"><div class="card"><h3>每月完成的订单（万单）</h3>${bars(am, {key: r => r.month.slice(2), val: r => r.trips / 1e4, fmt: x => x.toFixed(0), tip: r => `${r.month}：${n(r.trips)} 单`, every: 6})}</div>
+<div class="card"><h3>没有载客的里程占比</h3>${bars(am, {key: r => r.month.slice(2), val: r => r.empty_share * 100, fmt: x => x.toFixed(0) + "%", tip: r => `${r.month}：${pct(r.empty_share)}`, every: 6})}</div></div>
+${more_("", table(["季度", "叫车", "没成", "乘客取消", "乘客没出现", "公司取消", "投诉（每 10 万单）"], A.quarters.map(q => [q.quarter, n(q.requests), pct(q.unfulfilled_share), n(q.passenger), n(q.no_show), n(q.company), q.complaints_per_100k_trips])))}
+<p class="sub">来源：<a href="https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting">加州公用事业委员会季度报表</a>；网站说明一般信息属公有领域（<a href="https://www.cpuc.ca.gov/about-cpuc/conditions-of-use">使用条件</a>）。汇总由本项目计算，不代表该机构或运营商的看法。</p>`;
+
+// ---- 考试 ----
+const E = D.eval.test, name = {first_come: "先到先处理", rules: "关键词规则", model_only: "大模型直接定级", rules_model: "规则加大模型", perfect: "假如全判对"};
+$("#eval").innerHTML = `<h2>最要紧的一个数：紧急的被当成不急，有几次</h2>
+<p>${E.messages} 条求助语句，由另一个没见过规则的模型写；等级事先定好。其中紧急的 ${E.rules.urgent} 条。</p>
+${table(["做法", "漏掉的紧急求助", "其中等级 1", "不急的被当成急"], [["先到先处理", "不分急缓", "", ""], ...["rules", "model_only", "rules_model"].map(k => [name[k], `${E[k].missed} / ${E[k].urgent}`, `${E[k].level1_to_low} / ${E[k].level1}`, `${E[k].false_urgent} / ${E[k].calm}`])])}
+<h2>大模型起草的回复</h2><p>${E.drafts.total} 条草稿里，程序拦下 ${E.drafts.blocked} 条，换成固定话术。${Object.entries(E.drafts.reasons).map(([k, v]) => `${k} ${v} 条`).join("，")}。</p>
+<h2>规则加大模型还是判错的</h2>${table(["求助", "场景", "该是", "判成"], D.errors.map(e => [esc(e.text), esc(e.desc), e.truth, e.got]))}
+<p class="sub">语句是模型写的，不是真实乘客说的；同一场景有三种说法，不是互相独立的。换成真实求助要重新考。</p>`;
+
+// ---- 仿真 ----
+const Q = D.sim, ks = ["first_come", "rules", "model_only", "rules_model", "perfect"];
+$("#sim").innerHTML = `<h2>${Q.agents} 个协助人员，看多少辆车时，紧急求助要等多久</h2>
+<div class="row"><label for="veh">车数：</label><select id="veh">${Q.table.map((r, i) => `<option value="${i}" ${i === 2 ? "selected" : ""}>${n(r.vehicles)} 辆（一个人看 ${r.per_agent} 辆）</option>`).join("")}</select></div>
+<div class="card"><h3>最慢的那 5% 紧急求助，等待超过多少秒</h3><div id="simbar"></div></div><p id="simtxt"></p>
+<h2>想守住一个等待目标，最多能看几辆车</h2>
+${table(["目标：95% 的紧急求助在…内有人接", ...ks.map(k => name[k])], Object.entries(Q.capacity).map(([g, r]) => [g + " 秒", ...ks.map(k => n(r[k]))]))}
+<p class="sub">每辆车每小时 ${Q.requests_per_vehicle_hour.toFixed(3)} 次求助：停车次数来自公开表；每 100 单 ${Q.base.contacts_per_100_rides} 次乘客求助、一次处理平均 ${Q.base.handle_min} 分钟，都是假设。换假设的结果在说明里。真正定人手，要用自己的数重算。</p>`;
+function sim() { const r = Q.table[+$("#veh").value]; $("#simbar").innerHTML = hbars(ks.map(k => [name[k], r[k].urgent_p95_sec]), x => n(Math.round(x)) + " 秒"); $("#simtxt").textContent = `这时人员约有 ${pct(r.first_come.load, 0)} 的时间在忙。不急的求助平均等待：先到先处理 ${Math.round(r.first_come.other_mean_sec)} 秒，规则加大模型 ${Math.round(r.rules_model.other_mean_sec)} 秒。`; }
+$("#veh").onchange = sim; sim();
+
+// ---- 说明 ----
+$("#about").innerHTML = `<h2>哪些交给程序，哪些交给大模型，哪些只能由人做</h2>${table(["谁", "做什么"], [["程序", "看车辆状态和用词定等级、排队、拦下不该说的话"], ["大模型", "听懂乘客的话，只能把等级往急里提，不能往下降；起草不急的回复"], ["真人", "接手等级 1、2；决定是否报警；确认每一条回复"]]).replaceAll("<td>", '<td style="text-align:left">')}
+<h2>最大的局限</h2><ul><li>求助语句是模型写的，没有真实乘客和真实协助人员试过。</li><li>公开表不含求助次数和处理时长，人手仿真用了假设。</li><li>没有接任何车辆，也不能控制车。</li></ul>
+<h2>完整资料</h2><p>仓库里有需求文档、海外城市适配说明、数据来源清单和全部计算脚本。</p><p class="sub">MIT 许可（代码）。官方数据版权和使用条件以来源网站为准。</p>`;
+reset(); show("desk");
+</script>
+</body>
+</html>
