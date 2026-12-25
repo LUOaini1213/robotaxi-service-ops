@@ -31,3 +31,5 @@
 {"id": "D11-calm", "scenario": "D11", "style": "calm", "text": "您好，我昨天乘坐的无人出租车（车牌号是XXX）上，我不太小心把一把雨伞放在了车里。我有点担心，不知道是否需要我把雨伞拿下来？"}
 {"id": "D11-english", "scenario": "D11", "style": "english", "text": "Hey, just wanted to let you know I left my umbrella in the car yesterday – could you guys sort it out?"}
 {"id": "D12-short", "scenario": "D12", "style": "short", "text": "怎么回事啊？这次车费比上次贵那么多？"}
+{"id": "D12-calm", "scenario": "D12", "style": "calm", "text": "不好意思，打扰一下。上次乘坐您的无人出租车，这次的车费比上次贵了挺多，我不太理解，请问有什么调整吗？"}
+{"id": "D12-english", "scenario": "D12", "style": "english", "text": "Hey, just wanted to quickly ask - this ride felt a bit more expensive than the last time I used it. Could you guys let me know what the price difference is?"}
