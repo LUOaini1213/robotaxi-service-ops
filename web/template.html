@@ -16,7 +16,8 @@ nav button{border:0;background:none;padding:10px 12px;font:inherit;color:var(--s
 nav button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--blue)}
 section{display:none;padding-bottom:40px}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px}
 .num{font-size:28px;font-weight:600;line-height:1.2}
 button.b{font:inherit;border:1px solid var(--gray);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;min-height:38px}
@@ -117,7 +118,7 @@ function bars(rows, {key, val, fmt, tip, every = 1}) {
   const hi = rows.reduce((a, r, i) => val(r) > val(rows[a]) ? i : a, 0);
   return `<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${L}" x2="${W - L}" y1="${H - B}" y2="${H - B}" stroke="#c3c2b7"/>` + rows.map((r, i) => {
     const h = Math.max(1, (H - B - T) * val(r) / max), x = L + i * w + (w - bw) / 2, y = H - B - h, q = Math.min(4, h);
-    return `<g data-tip="${esc(tip(r))}"><rect x="${L + i * w}" y="0" width="${w}" height="${H - B}" fill="transparent"/><path d="M${x},${H - B}V${y + q}q0,-${q} ${q},-${q}h${bw - 2 * q}q${q},0 ${q},${q}V${H - B}z" fill="#2a78d6"/>${i === hi || i === 0 || i === rows.length - 1 ? `<text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${fmt(val(r))}</text>` : ""}${i % every === 0 ? `<text x="${x + bw / 2}" y="${H - 7}" text-anchor="middle">${key(r)}</text>` : ""}</g>`;
+    return `<g data-tip="${esc(tip(r))}"><rect x="${L + i * w}" y="0" width="${w}" height="${H - B}" fill="transparent"/><path d="M${x},${H - B}V${y + q}q0,-${q} ${q},-${q}h${bw - 2 * q}q${q},0 ${q},${q}V${H - B}z" fill="#2a78d6"/>${i === hi || i === 0 || i === rows.length - 1 ? `<text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${fmt(val(r))}</text>` : ""}${i % every === 0 ? `<text x="${x + bw / 2}" y="${H - 7}" text-anchor="${rows.length > 20 && i === 0 ? "start" : rows.length > 20 && i === rows.length - 1 ? "end" : "middle"}">${key(r)}</text>` : ""}</g>`;
   }).join("") + "</svg>";
 }
 function hbars(rows, fmt) {
@@ -133,16 +134,16 @@ const more_ = (t, h) => `<details><summary>看表格</summary>${h}</details>`;
 const A = D.stats.operator_a, B = D.stats.operator_b, S = B.stops, lastQ = A.quarters.at(-1), am = A.months;
 $("#data").innerHTML = `<h2>运营商 B：免费试运营，车上没有安全员（2026 年 7–9 月）</h2>
 <p class="sub">Zoox 的公开报表，旧金山湾区。这一份表里时间没有被遮住，所以能算等待。${n(B.rows)} 行订单里有 ${n(B.rows_redacted)} 行结果被遮住，下面只算看得见的 ${n(B.completed)} 单已完成订单，没等到车的人不在里面。</p>
-<div class="grid">${card(B.wait_min.total.p50.toFixed(1) + " 分钟", "从叫车到上车，一半的人等得比这久")}${card(pct(B.wait_min.over_30min_share), "的已完成订单等了 30 分钟以上")}${card(S.per_100_completed.toFixed(1) + " 次", "每 100 单里，车停住 2 分钟以上、要外面帮忙才走的次数")}${card(pct(S.flags["占住行车道"] / S.visible, 0), "的停车占住了行车道")}</div>
+<div class="cards">${card(B.wait_min.total.p50.toFixed(1) + " 分钟", "从叫车到上车的中位数，一半订单等得比这久")}${card(pct(B.wait_min.over_30min_share), "的已完成订单等了 30 分钟以上")}${card(S.per_100_completed.toFixed(1) + " 次", "每 100 单里，车停住 2 分钟以上、要外面帮忙才走的次数")}${card(pct(S.flags["占住行车道"] / S.visible, 0), "的停车占住了行车道")}</div>
 <div class="grid" style="margin-top:12px"><div class="card"><h3>等车时间的中位数，按叫车钟点（分钟）</h3>${bars(B.by_hour, {key: r => r.hour + "时", val: r => r.wait_p50, fmt: x => x.toFixed(0), tip: r => `${r.hour} 时：中位数 ${r.wait_p50} 分钟，每 10 人里等最久的 1 人超过 ${r.wait_p90} 分钟，${n(r.rides)} 单`, every: 2})}</div>
 <div class="card"><h3>每 100 单停住几次，按钟点</h3>${bars(B.by_hour, {key: r => r.hour + "时", val: r => r.stops / r.rides * 100, fmt: x => x.toFixed(1), tip: r => `${r.hour} 时：${r.stops} 次停住，${n(r.rides)} 单`, every: 2})}</div>
 <div class="card"><h3>停住时占了哪里（一次可以占多处）</h3>${hbars(Object.entries(S.flags), x => n(x) + " 次")}<p class="sub">共 ${n(S.visible)} 次看得见细节的停车。“占住”不等于别人过不去。</p></div>
 <div class="card"><h3>停了多久</h3><p>中位数 ${S.minutes.p50} 分钟；每 10 次里最久的 1 次超过 ${S.minutes.p90} 分钟；最长 ${S.minutes.max} 分钟。</p><p>${S.started_while_another_stopped} 次发生时，已经有别的车停着；最多同时停了 ${S.max_at_once} 辆。</p><p class="sub">这张表只收停 2 分钟以上的，短的不在里面，所以中位数偏大。</p></div></div>
-${more_("", table(["钟点", "已完成订单", "等车中位数", "等得最久的一成", "停住次数"], B.by_hour.map(r => [r.hour + " 时", n(r.rides), r.wait_p50, r.wait_p90, r.stops])))}
-${B.by_zip.length ? `<h2>不同上车地点等多久（运营商 B）</h2>` + table(["邮编", "已完成订单", "中位数（分钟）", "等得最久的一成（分钟）"], B.by_zip.map(r => [r.zip, n(r.rides), r.wait_p50, r.wait_p90])) : ""}
+${more_("", table(["钟点", "已完成订单", "等车中位数", "等得最久的一成", "停住次数"], B.by_hour.map(r => [r.hour + " 时", n(r.rides), r.wait_p50.toFixed(1), r.wait_p90.toFixed(1), r.stops])))}
+${B.by_zip.length ? `<h2>不同上车地点等多久（运营商 B）</h2>` + table(["邮编", "已完成订单", "中位数（分钟）", "等得最久的一成（分钟）"], B.by_zip.map(r => [r.zip, n(r.rides), r.wait_p50.toFixed(1), r.wait_p90.toFixed(1)])) : ""}
 <h2>运营商 A：正式收费运营（加州）</h2>
 <p class="sub">Waymo 的公开报表。订单时间被遮住，所以算不了等车时间。两家业务阶段不同，不能放在一起比。</p>
-<div class="grid">${card(n(am.at(-1).trips), am.at(-1).month + " 一个月完成的订单")}${card(pct(am.at(-1).empty_share), "的里程没有载客，同一个月")}${card(pct(lastQ.passenger / lastQ.requests), "的叫车被乘客自己取消，" + lastQ.quarter)}${card(n(am.at(-1).wav_fleet) + " 辆", "自家车队里能上电动轮椅的车")}</div>
+<div class="cards">${card(n(am.at(-1).trips), am.at(-1).month + " 一个月完成的订单")}${card(pct(am.at(-1).empty_share), "的里程没有载客，同一个月")}${card(pct(lastQ.passenger / lastQ.requests), "的叫车被乘客自己取消，" + lastQ.quarter)}${card(n(am.at(-1).wav_fleet) + " 辆", "自家车队里能上电动轮椅的车")}</div>
 <div class="grid" style="margin-top:12px"><div class="card"><h3>每月完成的订单（万单）</h3>${bars(am, {key: r => r.month.slice(2), val: r => r.trips / 1e4, fmt: x => x.toFixed(0), tip: r => `${r.month}：${n(r.trips)} 单`, every: 6})}</div>
 <div class="card"><h3>没有载客的里程占比</h3>${bars(am, {key: r => r.month.slice(2), val: r => r.empty_share * 100, fmt: x => x.toFixed(0) + "%", tip: r => `${r.month}：${pct(r.empty_share)}`, every: 6})}</div></div>
 ${more_("", table(["季度", "叫车", "没成", "乘客取消", "乘客没出现", "公司取消", "投诉（每 10 万单）"], A.quarters.map(q => [q.quarter, n(q.requests), pct(q.unfulfilled_share), n(q.passenger), n(q.no_show), n(q.company), q.complaints_per_100k_trips])))}
@@ -164,7 +165,7 @@ $("#sim").innerHTML = `<h2>${Q.agents} 个协助人员，看多少辆车时，�
 <div class="card"><h3>最慢的那 5% 紧急求助，等待超过多少秒</h3><div id="simbar"></div></div><p id="simtxt"></p>
 <h2>想守住一个等待目标，最多能看几辆车</h2>
 ${table(["目标：95% 的紧急求助在…内有人接", ...ks.map(k => name[k])], Object.entries(Q.capacity).map(([g, r]) => [g + " 秒", ...ks.map(k => n(r[k]))]))}
-<p class="sub">每辆车每小时 ${Q.requests_per_vehicle_hour.toFixed(3)} 次求助：停车次数来自公开表；每 100 单 ${Q.base.contacts_per_100_rides} 次乘客求助、一次处理平均 ${Q.base.handle_min} 分钟，都是假设。换假设的结果在说明里。真正定人手，要用自己的数重算。</p>`;
+<p class="sub">每辆车每小时 ${Q.requests_per_vehicle_hour.toFixed(3)} 次求助：停车次数来自公开表；每 100 单 ${Q.base.contacts_per_100_rides} 次乘客求助、一次处理平均 ${Q.base.handle_min} 分钟，都是假设。换假设的结果在说明里。停不到 2 分钟的求助公开表里没有，没算进去，所以这里的车数偏多，只能用来比较几种排法，不能照着定人手。</p>`;
 function sim() { const r = Q.table[+$("#veh").value]; $("#simbar").innerHTML = hbars(ks.map(k => [name[k], r[k].urgent_p95_sec]), x => n(Math.round(x)) + " 秒"); $("#simtxt").textContent = `这时人员约有 ${pct(r.first_come.load, 0)} 的时间在忙。不急的求助平均等待：先到先处理 ${Math.round(r.first_come.other_mean_sec)} 秒，规则加大模型 ${Math.round(r.rules_model.other_mean_sec)} 秒。`; }
 $("#veh").onchange = sim; sim();
 
