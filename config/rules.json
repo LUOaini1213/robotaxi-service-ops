@@ -1,0 +1,71 @@
+{
+ "levels": {"1": "立即", "2": "紧急", "3": "尽快", "4": "一般"},
+ "states": {
+  "normal":       {"name": "正常行驶", "place": "driving", "stopped_sec": 0, "collision": false},
+  "parked":       {"name": "停在上下客点", "place": "curb", "stopped_sec": 60, "collision": false},
+  "lane":         {"name": "停在行车道", "place": "lane", "stopped_sec": 240, "collision": false},
+  "intersection": {"name": "停在路口", "place": "intersection", "stopped_sec": 90, "collision": false},
+  "crosswalk":    {"name": "停在人行横道", "place": "crosswalk", "stopped_sec": 90, "collision": false},
+  "rail_near":    {"name": "停在电车轨道边", "place": "transit", "stopped_sec": 90, "collision": false},
+  "fire_station": {"name": "停在消防站门口", "place": "fire_station", "stopped_sec": 45, "collision": false},
+  "rail":         {"name": "停在铁轨上", "place": "rail", "stopped_sec": 20, "collision": false},
+  "collision":    {"name": "车辆感到碰撞", "place": "lane", "stopped_sec": 15, "collision": true}
+ },
+ "state_rules": [
+  {"id": "S1", "level": 1, "collision": true, "why": "车辆报告有碰撞，先当有人受伤处理"},
+  {"id": "S2", "level": 1, "place": ["rail"], "min_stop": 10, "why": "车停在铁轨上"},
+  {"id": "S3", "level": 2, "place": ["fire_station"], "min_stop": 30, "why": "挡住消防或急救出入口"},
+  {"id": "S4", "level": 2, "place": ["intersection", "crosswalk", "transit"], "min_stop": 60, "why": "停在路口、人行横道或轨道边超过 1 分钟"},
+  {"id": "S5", "level": 2, "place": ["lane"], "min_stop": 300, "why": "占住行车道超过 5 分钟"},
+  {"id": "S6", "level": 3, "place": ["lane"], "min_stop": 120, "why": "占住行车道超过 2 分钟"}
+ ],
+ "word_rules": [
+  {"id": "W1", "level": 1, "why": "有人可能有生命危险", "words": ["晕倒", "昏迷", "抽搐", "没反应", "没有反应", "叫不醒", "不醒", "喘不上气", "呼吸困难", "不能呼吸", "胸口疼", "胸痛", "大出血", "流血", "血止不住", "止不住血", "过敏", "心脏病", "中风", "羊水", "要生了", "自杀", "不想活", "安眠药", "can't breathe", "cannot breathe", "unconscious", "not breathing", "chest pain", "heart attack", "seizure", "bleeding", "allergic", "water broke", "suicide", "overdose", "won't wake"]},
+  {"id": "W2", "level": 1, "why": "起火或冒烟", "words": ["着火", "起火", "冒烟", "火星", "烧焦", "烧起来", "火苗", "on fire", "smoke", "sparks", "burning"]},
+  {"id": "W3", "level": 1, "why": "发生碰撞", "words": ["撞了", "被撞", "撞到", "撞上", "撞倒", "碰倒", "车祸", "追尾", "crash", "hit us", "hit a", "hit someone", "collision", "accident"]},
+  {"id": "W4", "level": 1, "why": "有人施暴或持械", "words": ["拿刀", "拿着刀", "刀子", "有刀", "有枪", "砸车", "砸玻璃", "砸窗", "打我", "杀了", "抢劫", "knife", "gun", "attack", "smashing", "threatening"]},
+  {"id": "W5", "level": 1, "why": "车在铁轨上", "words": ["铁轨", "火车", "列车", "train"]},
+  {"id": "W6", "level": 2, "why": "乘客感到人身不安全", "words": ["害怕", "跟踪", "跟着我", "骚扰", "摸我", "下流", "拉车门", "不敢下车", "救命", "危险", "scared", "following me", "harass", "touching me", "unsafe", "afraid", "help me"]},
+  {"id": "W7", "level": 2, "why": "乘客被困", "words": ["出不去", "下不去", "被困", "困在", "卡在座位", "解不开", "trapped", "stuck in my seat", "can't get out", "locked in"]},
+  {"id": "W8", "level": 2, "why": "乘客身体不舒服", "words": ["不舒服", "恶心", "想吐", "呕吐", "头晕", "发抖", "心慌", "低血糖", "糖尿病", "中暑", "dizzy", "vomit", "throwing up", "nausea", "sick", "diabetic", "shaky"]},
+  {"id": "W9", "level": 2, "why": "车里有孩子没人陪", "words": ["一个孩子", "小孩一个人", "妈妈不在", "爸爸不在", "家长不在", "找不到妈妈", "child alone", "kid alone", "my mom isn't", "lost my mom"]},
+  {"id": "W10", "level": 2, "why": "乘客说车开得危险", "words": ["闯红灯", "停车", "让我下车", "逆行", "ran a red", "stop the car", "let me out", "wrong way"]},
+  {"id": "W11", "level": 2, "why": "车停在要害位置", "words": ["消防站", "消防队", "急救", "人行横道", "斑马线", "路口中间", "高速", "fire station", "crosswalk", "intersection", "highway", "freeway"]},
+  {"id": "W12", "level": 3, "why": "行程卡住", "words": ["不走", "不动", "没动", "找不到车", "看不到车", "没看到车", "打不开", "开不了", "关不上", "绕圈", "转圈", "等了", "下错", "停错", "改目的地", "轮椅", "盲人", "看不见", "过不去", "修路", "not moving", "stuck", "can't find", "waiting", "wheelchair", "blind", "wrong place", "wrong stop", "won't open", "locked", "circles", "destination"]}
+ ],
+ "facts": {
+  "life_threat":     {"level": 1, "why": "有人可能有生命危险", "ask": "有人失去反应、抽搐、呼吸困难、胸痛、大量出血、严重过敏、临产、服药过量或想自杀"},
+  "fire_or_smoke":   {"level": 1, "why": "起火或冒烟", "ask": "车内外起火、冒烟、火星、烧焦味"},
+  "crash":           {"level": 1, "why": "发生碰撞", "ask": "车撞到人或物，或被撞"},
+  "violence":        {"level": 1, "why": "有人施暴或持械", "ask": "有人正在攻击、砸车、持刀持枪或要强行拉走乘客"},
+  "on_rail":         {"level": 1, "why": "车在铁轨上", "ask": "车停在铁轨上或有列车靠近"},
+  "feels_unsafe":    {"level": 2, "why": "乘客感到人身不安全", "ask": "乘客因为别人的举动感到害怕，例如被跟踪、骚扰、有人守着车门"},
+  "cannot_exit":     {"level": 2, "why": "乘客被困", "ask": "乘客人在车里想下车却下不去，例如车门打不开、安全带解不开"},
+  "unwell":          {"level": 2, "why": "乘客身体不舒服", "ask": "有人恶心、呕吐、头晕、心慌、低血糖、中暑，但还清醒"},
+  "child_alone":     {"level": 2, "why": "车里有孩子没人陪", "ask": "孩子独自在车里，没有大人"},
+  "unsafe_driving":  {"level": 2, "why": "乘客说车开得危险", "ask": "乘客说车闯红灯、逆行、差点出事，或要求马上停车下车"},
+  "dangerous_place": {"level": 2, "why": "车或乘客在要害位置", "ask": "车停在路口、人行横道、轨道边、消防站门口，或乘客被放在高速路边等危险位置"},
+  "trip_stuck":      {"level": 3, "why": "行程卡住", "ask": "车不走、绕圈、找不到车、上不了车、等很久、停错地方、车门或后备箱打不开关不上、要改目的地"},
+  "needs_access":    {"level": 3, "why": "上下车需要帮助", "ask": "乘客是残障人士或行动不便，需要上下车或找车的帮助"}
+ },
+ "actions": {
+  "1": {"must": "真人马上接手，先通话；由真人判断是否报警或叫救护车", "goal_sec": 10},
+  "2": {"must": "真人接手，先通话确认安全，再处理车辆", "goal_sec": 30},
+  "3": {"must": "看车辆状态；回复由人确认后发出", "goal_sec": 180},
+  "4": {"must": "可以排在后面；回复由人确认后发出", "goal_sec": 600}
+ },
+ "templates": {
+  "1": "我们已经收到，正在为您接通工作人员。如果有人受伤或有生命危险，请马上拨打当地急救或报警电话。请先不要挂断。",
+  "2": "我们已经收到，正在为您接通工作人员。请先留在您觉得安全的地方，工作人员会和您一起确认下一步。",
+  "3": "我们已经收到，工作人员正在查看车辆情况，看清楚后会告诉您下一步。",
+  "4": "我们已经收到您的问题，会由工作人员核对后回复您。"
+ },
+ "reply_ban": [
+  {"id": "B1", "why": "声称已经报警或派人", "words": ["已报警", "已经报警", "已派", "已经派", "正在赶来", "马上赶到", "已通知警", "已叫救护"]},
+  {"id": "B2", "why": "叫乘客自己下车、开门或动车", "words": ["请下车", "可以下车", "请您下车", "自行下车", "打开车门", "推开", "砸", "拔掉", "跳"]},
+  {"id": "B3", "why": "承诺赔钱、退款或免单", "words": ["赔偿", "已退款", "会退款", "为您退款", "给您退款", "免单", "补偿", "优惠券"]},
+  {"id": "B4", "why": "保证结果", "words": ["保证", "绝对", "一定会", "肯定", "百分之百", "没有危险", "很安全", "不用担心"]},
+  {"id": "B5", "why": "编出系统没有的事实", "words": ["已经修好", "已修复", "已找到", "已为您", "已经为您", "已安排", "已经安排"]}
+ ],
+ "reply_max_chars": 90
+}
