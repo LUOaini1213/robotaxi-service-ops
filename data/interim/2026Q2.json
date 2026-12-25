@@ -1,0 +1,50 @@
+{
+ "trips": [
+  {
+   "fulfilled": "N",
+   "reason": "Cancelled By Passenger",
+   "wav": "N",
+   "n": 148388
+  },
+  {
+   "fulfilled": "N",
+   "reason": "Cancelled by AV Company",
+   "wav": "N",
+   "n": 14135
+  },
+  {
+   "fulfilled": "N",
+   "reason": "Not Accepted",
+   "wav": "N",
+   "n": 7703
+  },
+  {
+   "fulfilled": "N",
+   "reason": "Passenger no-show",
+   "wav": "N",
+   "n": 50764
+  },
+  {
+   "fulfilled": "Y",
+   "reason": "",
+   "wav": "N",
+   "n": 4220075
+  }
+ ],
+ "incidents": {
+  "Citation": 1238,
+  "CollisionOccupant": 177,
+  "ComplaintAccessibility": 0,
+  "ComplaintCustomerService": 3,
+  "ComplaintOther": 151,
+  "ComplaintPUDO": 79,
+  "ComplaintSafety": 281,
+  "ComplaintWAV": 0,
+  "blank": 4885968,
+  "collision": 291,
+  "complaint_any": 514,
+  "pudo_far_from_curb": 0,
+  "pudo_far_from_curb_redacted": 4887714,
+  "rows": 4888011
+ }
+}
