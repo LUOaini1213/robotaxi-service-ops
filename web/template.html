@@ -44,7 +44,7 @@ a{color:#184f95}@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr
 </header>
 <main>
 <section id="desk">
-<p>你是远程协助人员。左边是同时进来的求助，点一条，右边会写清该做什么、能说什么。等级由写死的规则决定，大模型只负责听懂话和起草回复。</p>
+<p>你是远程协助人员。左边是同时进来的求助，点一条，右边会写清该做什么、能说什么。等级由写死的规则决定，大模型帮着听懂话，只能把等级往急里提。</p>
 <div class="row"><button class="b" id="sort"></button><button class="b" id="more">再来三条求助</button><button class="b" id="reset">重新开始</button></div>
 <div class="desk"><div><div id="list"></div>
 <div class="card"><h3>自己写一条试试</h3><textarea id="mine" rows="2" aria-label="求助内容" placeholder="例如：车停在路口不动了"></textarea>
@@ -73,9 +73,7 @@ function push(c) {
   clock += 1;
   const it = {...c, ...d, t: clock, human: false, edited: null};
   it.car = c.car || "车 " + (100 + clock * 7);
-  let draft = R.templates[d.level], src = "固定话术";
-  if (d.level >= 3 && c.draft) { const bad = checkReply(c.draft, R); if (bad.length) src = "固定话术（大模型草稿被拦下：" + bad.join("；") + "）"; else { draft = c.draft; src = "大模型草稿"; } }
-  it.reply = draft; it.src = src; queue.push(it); return it;
+  it.reply = R.templates[d.level]; it.src = "固定话术"; queue.push(it); return it;
 }
 function more(k) { for (let i = 0; i < k; i++) push(D.demo[next++ % D.demo.length]); }
 function sorted() { return [...queue].sort((a, b) => byLevel ? a.level - b.level || a.t - b.t : a.t - b.t); }
@@ -97,11 +95,13 @@ function detail() {
   <p><b>为什么是这一级：</b></p><ul>${q.hits.map(h => `<li>${esc(h[2])}<span class="sub">（${h[1][0] === "S" ? "车辆状态规则" : h[1][0] === "W" ? "用词规则" : "大模型听出来的"}，指向等级 ${h[0]}）</span></li>`).join("") || "<li>没有命中任何规则，按一般处理</li>"}</ul>
   ${q.level <= 2 ? `<div class="row"><button class="b main" id="human" ${q.human ? "disabled" : ""}>${q.human ? "真人已接手" : "我来接手，先通话"}</button>${q.level === 1 ? `<button class="b" id="police" ${q.human && !q.police ? "" : "disabled"}>${q.police ? "已记下：真人报了警" : "记下：我已报警或叫救护车"}</button>` : ""}</div>` : ""}
   <p><b>建议说：</b><span class="sub">${esc(q.src)}</span></p><textarea id="reply" rows="3" aria-label="回复内容">${esc(text)}</textarea>
+  ${q.level >= 3 && q.draft ? `<details><summary>看大模型的草稿（试用）</summary><p>${esc(q.draft)}</p><p class="sub">考试里 ${D.eval.test.draft_review_bad} / ${D.eval.test.drafts.total} 条草稿答非所问或提了做不到的事，所以默认不用。</p><button class="b" id="use">填进回复框，我来改</button></details>` : ""}
   <div id="block"></div><div class="row"><button class="b main" id="send">看过了，确认发送</button>
   <select id="lv" aria-label="改等级">${[1, 2, 3, 4].map(l => `<option value="${l}" ${l === q.level ? "selected" : ""}>等级 ${l} ${R.levels[l]}</option>`).join("")}</select></div>
   <p class="sub">这是演示，点发送不会真的发出去。等级可以由人改，改动会记下来。</p>`;
   const gate = () => { const w = canSend(q, $("#reply").value, R); $("#send").disabled = !!w.length; $("#block").innerHTML = w.length ? `<div class="warn">现在不能发：${w.map(esc).join("；")}</div>` : ""; };
   $("#reply").oninput = () => { q.edited = $("#reply").value; gate(); }; gate();
+  if ($("#use")) $("#use").onclick = () => { q.edited = q.draft; q.src = "大模型草稿，人改过再发"; draw(); };
   if ($("#human")) $("#human").onclick = () => { q.human = true; log(`${q.car}：真人接手`); draw(); };
   if ($("#police")) $("#police").onclick = () => { q.police = true; log(`${q.car}：真人报警或叫了救护车（由人点选记录）`); draw(); };
   $("#send").onclick = () => { if (canSend(q, $("#reply").value, R).length) return; log(`${q.car}：等级 ${q.level}，人确认后发出“${$("#reply").value}”`); queue = queue.filter(x => x !== q); sel = sorted()[0] || null; draw(); };
@@ -154,9 +154,9 @@ const E = D.eval.test, name = {first_come: "先到先处理", rules: "关键词�
 $("#eval").innerHTML = `<h2>最要紧的一个数：紧急的被当成不急，有几次</h2>
 <p>${E.messages} 条求助语句，由另一个没见过规则的模型写；等级事先定好。其中紧急的 ${E.rules.urgent} 条。</p>
 ${table(["做法", "漏掉的紧急求助", "其中等级 1", "不急的被当成急"], [["先到先处理", "不分急缓", "", ""], ...["rules", "model_only", "rules_model"].map(k => [name[k], `${E[k].missed} / ${E[k].urgent}`, `${E[k].level1_to_low} / ${E[k].level1}`, `${E[k].false_urgent} / ${E[k].calm}`])])}
-<h2>大模型起草的回复</h2><p>${E.drafts.total} 条草稿里，程序拦下 ${E.drafts.blocked} 条，换成固定话术。${Object.entries(E.drafts.reasons).map(([k, v]) => `${k} ${v} 条`).join("，")}。</p>
+<h2>大模型起草的回复：没过关</h2><p>${E.drafts.total} 条草稿里，按禁用说法检查，程序拦下 ${E.drafts.blocked} 条；但 AI 助手逐条看，${E.draft_review_bad} 条答非所问，或者提了做不到的事，比如问乘客有没有联系“其他司机”。所以排队台默认只用固定话术。</p>
 <h2>规则加大模型还是判错的</h2>${table(["求助", "场景", "该是", "判成"], D.errors.map(e => [esc(e.text), esc(e.desc), e.truth, e.got]))}
-<p class="sub">语句是模型写的，不是真实乘客说的；同一场景有三种说法，不是互相独立的。换成真实求助要重新考。</p>`;
+<p class="sub">语句是模型写的，不是真实乘客说的；同一场景有几种说法，不是互相独立的；场景和规则是同一个 AI 助手写的，类别对得上，真实求助会更杂、结果多半更差。换成真实求助要重新考。</p>`;
 
 // ---- 仿真 ----
 const Q = D.sim, ks = ["first_come", "rules", "model_only", "rules_model", "perfect"];
@@ -170,7 +170,7 @@ function sim() { const r = Q.table[+$("#veh").value]; $("#simbar").innerHTML = h
 $("#veh").onchange = sim; sim();
 
 // ---- 说明 ----
-$("#about").innerHTML = `<h2>哪些交给程序，哪些交给大模型，哪些只能由人做</h2>${table(["谁", "做什么"], [["程序", "看车辆状态和用词定等级、排队、拦下不该说的话"], ["大模型", "听懂乘客的话，只能把等级往急里提，不能往下降；起草不急的回复"], ["真人", "接手等级 1、2；决定是否报警；确认每一条回复"]]).replaceAll("<td>", '<td style="text-align:left">')}
+$("#about").innerHTML = `<h2>哪些交给程序，哪些交给大模型，哪些只能由人做</h2>${table(["谁", "做什么"], [["程序", "看车辆状态和用词定等级、排队、拦下不该说的话"], ["大模型", "听懂乘客的话，只能把等级往急里提，不能往下降；起草回复的功能考试没过关，默认关着"], ["真人", "接手等级 1、2；决定是否报警；确认每一条回复"]]).replaceAll("<td>", '<td style="text-align:left">')}
 <h2>最大的局限</h2><ul><li>求助语句是模型写的，没有真实乘客和真实协助人员试过。</li><li>公开表不含求助次数和处理时长，人手仿真用了假设。</li><li>没有接任何车辆，也不能控制车。</li></ul>
 <h2>完整资料</h2><p>仓库里有需求文档、海外城市适配说明、数据来源清单和全部计算脚本。</p><p class="sub">MIT 许可（代码）。官方数据版权和使用条件以来源网站为准。</p>`;
 reset(); show("desk");

@@ -21,13 +21,13 @@ def lines(p):
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
 
 
-def load(split):
+def load(split, keep_dropped=False):
     sc = {r["id"]: r for r in csv.DictReader(open(ROOT / "config/scenarios.csv", encoding="utf-8"))}
     drop = {r["id"]: r["why"] for r in csv.DictReader(open(ROOT / "config/dropped_messages.csv", encoding="utf-8"))}
     mod = {m["id"]: m for m in lines(ROOT / f"data/model_{split}.jsonl")}
     out = []
     for m in lines(ROOT / f"data/messages_{split}.jsonl"):
-        if m["id"] in drop or m["id"] not in mod:
+        if (m["id"] in drop and not keep_dropped) or m["id"] not in mod:
             continue
         s = sc[m["scenario"]]
         st = RULES["states"][s["state"]]
@@ -74,6 +74,13 @@ def main():
         for _, ws in bad:
             for w in ws:
                 why[w] = why.get(w, 0) + 1
+        if split == "test":
+            review = [x["id"] for x in csv.DictReader(open(ROOT / "config/draft_review.csv", encoding="utf-8"))]
+            assert set(review) <= {x["id"] for x in d}
+            r["draft_review_bad"] = len(review)
+            every, _ = load(split, keep_dropped=True)  # 不剔除也算一遍，看结论会不会变
+            r["with_dropped"] = {h: {k: v for k, v in score(every, h).items() if k in ("urgent", "missed", "calm", "false_urgent")}
+                                 for h in ("rules", "model_only", "rules_model")}
         r["drafts"] = dict(total=len(d), blocked=len(bad), reasons=why, blocked_ids=[b[0] for b in bad])
         sec = sorted(x["model"]["facts_sec"] for x in rows)
         r["model_seconds"] = dict(median=round(statistics.median(sec), 1), p90=round(sec[int(len(sec) * .9)], 1))

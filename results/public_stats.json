@@ -968,6 +968,10 @@
    "over_10min": 33,
    "started_while_another_stopped": 158,
    "max_at_once": 9,
+   "max_at_once_date": "2026-09-26",
+   "peak_hour": 17,
+   "peak_hour_days": 70,
+   "peak_hour_busiest_day": 12,
    "flags": {
     "占住行车道": 1126,
     "离路边超过 46 厘米": 1157,

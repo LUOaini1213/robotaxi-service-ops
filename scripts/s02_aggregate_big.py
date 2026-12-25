@@ -94,7 +94,7 @@ def main():
                         (tally_trips if kind == "t" else tally_incidents)(f, trips if kind == "t" else inc)
         dest.write_text(json.dumps({
             "trips": [dict(fulfilled=a, reason=b, wav=c, n=n) for (a, b, c), n in sorted(trips.items())],
-            "incidents": dict(sorted(inc.items()))}, ensure_ascii=False, indent=1), encoding="utf-8")
+            "incidents": dict(sorted(inc.items()))}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
         print(q, "ok", flush=True)
 
 

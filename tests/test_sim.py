@@ -52,3 +52,13 @@ def test_result_file_is_sane():
         assert c[a + "_sim"] == pytest.approx(c[a + "_formula"], rel=.1)
     for r in d["table"]:
         assert r["perfect"]["urgent_p95_sec"] <= r["first_come"]["urgent_p95_sec"]
+
+
+def test_table_cell_recomputes():
+    from scripts.s07_simulate import measure, methods
+    d = json.loads((ROOT / "results/queue_sim.json").read_text(encoding="utf-8"))
+    row, b, m = d["table"][0], d["base"], methods()
+    for k in ("first_come", "rules_model"):
+        x = measure(d["agents"], row["vehicles"], b["handle_min"], b["contacts_per_100_rides"], b["contact_urgent_share"], b["busy_factor"], m[k], 10)
+        assert x["urgent_p95_sec"] == pytest.approx(row[k]["urgent_p95_sec"], rel=.02)
+        assert x["other_mean_sec"] == pytest.approx(row[k]["other_mean_sec"], rel=.02)

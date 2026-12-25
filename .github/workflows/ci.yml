@@ -11,7 +11,8 @@ jobs:
         with: {node-version: "22"}
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
-      - name: Recompute scores and simulation, rebuild page and docs, expect no change
+      - name: Recompute scores, rebuild page and docs, expect no change
         run: |
-          python run_all.py --from-saved
+          python -m scripts.s06_evaluate
+          python -m scripts.s08_build
           git diff --exit-code

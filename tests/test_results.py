@@ -52,6 +52,12 @@ def test_eval_recomputes():
         assert ev.score(rows, h) == R("triage_eval")["test"][h]
 
 
+def test_draft_review_ids_exist():
+    d = R("triage_eval")["test"]
+    assert d["draft_review_bad"] == len(list(csv.DictReader(open(ROOT / "config/draft_review.csv", encoding="utf-8"))))
+    assert d["draft_review_bad"] < d["drafts"]["total"]
+
+
 def test_wilson():
     assert ev.wilson(0, 10) == [0, 0.2775]
 
@@ -59,8 +65,9 @@ def test_wilson():
 def test_every_test_message_is_scored_or_listed_as_dropped():
     msgs = {m["id"] for m in ev.lines(ROOT / "data/messages_test.jsonl")}
     drop = {r["id"] for r in csv.DictReader(open(ROOT / "config/dropped_messages.csv", encoding="utf-8"))}
-    assert len(msgs) == 144
-    assert R("triage_eval")["test"]["messages"] == len(msgs - drop)
+    plan = {f"T{i:02d}-{s}" for i in range(1, 49) for s in ("short", "calm", "english")}
+    assert msgs | drop == plan
+    assert R("triage_eval")["test"]["messages"] == len(plan - drop)
 
 
 def test_generated_files_are_current():

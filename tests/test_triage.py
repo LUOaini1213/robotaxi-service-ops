@@ -45,10 +45,11 @@ def test_reply_check():
 
 
 def test_urgent_never_uses_model_draft():
-    assert reply_for(1, "随便说")["source"] == "固定话术"
-    assert reply_for(2, "随便说")["text"] == RULES["templates"]["2"]
-    assert reply_for(3, "已收到，会去核对。")["source"] == "大模型草稿"
-    assert reply_for(4, "我们已报警")["text"] == RULES["templates"]["4"]
+    assert reply_for(1, "随便说", True)["source"] == "固定话术"
+    assert reply_for(2, "随便说", True)["text"] == RULES["templates"]["2"]
+    assert reply_for(3, "已收到，会去核对。")["source"] == "固定话术"  # 默认关着
+    assert reply_for(3, "已收到，会去核对。", True)["source"] == "大模型草稿"
+    assert reply_for(4, "我们已报警", True)["text"] == RULES["templates"]["4"]
     assert all(check_reply(t) == [] for t in RULES["templates"].values())
 
 

@@ -47,10 +47,10 @@ def check_reply(text, rules=RULES):
     return bad
 
 
-def reply_for(level, draft, rules=RULES):
-    """等级 1、2 只用固定话术；3、4 的草稿过了检查才用，否则退回固定话术。"""
+def reply_for(level, draft, use_draft=False, rules=RULES):
+    """默认只用固定话术：考试里大模型的草稿没过关。use_draft 打开时，等级 3、4 的草稿过了检查才用；等级 1、2 永远不用。"""
     fixed = rules["templates"][str(level)]
-    if level <= 2 or draft is None:
+    if level <= 2 or draft is None or not use_draft:
         return {"text": fixed, "source": "固定话术", "blocked": []}
     bad = check_reply(draft, rules)
     return {"text": fixed if bad else draft, "source": "固定话术" if bad else "大模型草稿", "blocked": bad}

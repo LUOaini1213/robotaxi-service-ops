@@ -1,0 +1,144 @@
+{
+ "total": 23,
+ "caught": 23,
+ "items": [
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "停车时限差一秒",
+   "caught": true,
+   "by": "test_page_rules_match_python"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "忽略碰撞信号",
+   "caught": true,
+   "by": "test_eval_recomputes"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "英文大小写不处理",
+   "caught": true,
+   "by": "test_words_ignore_case_and_curly_quotes"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "取最不急的一条",
+   "caught": true,
+   "by": "test_page_rules_match_python"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "不用大模型听出来的情况",
+   "caught": true,
+   "by": "test_page_rules_match_python"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "等级 2 不再要求真人",
+   "caught": true,
+   "by": "test_most_urgent_hit_wins_and_human_first"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "紧急求助也用大模型草稿",
+   "caught": true,
+   "by": "test_urgent_never_uses_model_draft"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "没过关的草稿默认打开",
+   "caught": true,
+   "by": "test_urgent_never_uses_model_draft"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "不拦禁用说法",
+   "caught": true,
+   "by": "test_page_rules_match_python"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "不管回复长度",
+   "caught": true,
+   "by": "test_page_rules_match_python"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "排队顺序写反",
+   "caught": true,
+   "by": "test_order"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "大模型乱填也当真",
+   "caught": true,
+   "by": "test_model_can_raise_but_never_lower"
+  },
+  {
+   "file": "robotaxi_ops/queue_sim.py",
+   "change": "仿真里先处理不急的",
+   "caught": true,
+   "by": "test_by_hand_priority_and_no_interruption"
+  },
+  {
+   "file": "robotaxi_ops/queue_sim.py",
+   "change": "等待里混进处理时间",
+   "caught": true,
+   "by": "test_by_hand_priority_and_no_interruption"
+  },
+  {
+   "file": "robotaxi_ops/queue_sim.py",
+   "change": "忽略大模型的反应时间",
+   "caught": true,
+   "by": "test_late_recognition_waits_until_model_answers"
+  },
+  {
+   "file": "robotaxi_ops/queue_sim.py",
+   "change": "假装没有漏判",
+   "caught": true,
+   "by": "test_missing_urgent_requests_makes_them_wait_longer"
+  },
+  {
+   "file": "robotaxi_ops/queue_sim.py",
+   "change": "排队公式写错",
+   "caught": true,
+   "by": "test_erlang_c_known_values"
+  },
+  {
+   "file": "scripts/s06_evaluate.py",
+   "change": "漏判的分母算错",
+   "caught": true,
+   "by": "test_eval_recomputes"
+  },
+  {
+   "file": "scripts/s03_public_stats.py",
+   "change": "没成的比例写反",
+   "caught": true,
+   "by": "test_quarter_table_recomputes"
+  },
+  {
+   "file": "scripts/s02_aggregate_big.py",
+   "change": "跨行的引号拆错",
+   "caught": true,
+   "by": "test_big_table_counters"
+  },
+  {
+   "file": "web/triage.js",
+   "change": "网页取最不急的一条",
+   "caught": true,
+   "by": "test_page_rules_match_python"
+  },
+  {
+   "file": "web/triage.js",
+   "change": "网页不等真人接手就能发",
+   "caught": true,
+   "by": "test_page_blocks_sending_before_human_takes_over"
+  },
+  {
+   "file": "config/rules.json",
+   "change": "铁轨时限放宽",
+   "caught": true,
+   "by": "test_state_rules_and_time_limits"
+  }
+ ]
+}

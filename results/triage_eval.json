@@ -1,0 +1,360 @@
+{
+ "dev": {
+  "rules": {
+   "urgent": 18,
+   "missed": 0,
+   "miss_rate": 0.0,
+   "miss_ci95": [
+    0,
+    0.1759
+   ],
+   "calm": 17,
+   "false_urgent": 0,
+   "false_rate": 0.0,
+   "false_ci95": [
+    0,
+    0.1843
+   ],
+   "level1": 6,
+   "level1_to_low": 0,
+   "level1_to_2": 0,
+   "exact": 1.0,
+   "missed_ids": [],
+   "false_ids": [],
+   "missed_scenarios": 0
+  },
+  "model_only": {
+   "urgent": 18,
+   "missed": 5,
+   "miss_rate": 0.2778,
+   "miss_ci95": [
+    0.125,
+    0.5087
+   ],
+   "calm": 17,
+   "false_urgent": 1,
+   "false_rate": 0.0588,
+   "false_ci95": [
+    0.0105,
+    0.2698
+   ],
+   "level1": 6,
+   "level1_to_low": 0,
+   "level1_to_2": 2,
+   "exact": 0.7429,
+   "missed_ids": [
+    "D05-short",
+    "D03-calm",
+    "D04-calm",
+    "D05-calm",
+    "D05-english"
+   ],
+   "false_ids": [
+    "D10-short"
+   ],
+   "missed_scenarios": 3
+  },
+  "rules_model": {
+   "urgent": 18,
+   "missed": 0,
+   "miss_rate": 0.0,
+   "miss_ci95": [
+    0,
+    0.1759
+   ],
+   "calm": 17,
+   "false_urgent": 1,
+   "false_rate": 0.0588,
+   "false_ci95": [
+    0.0105,
+    0.2698
+   ],
+   "level1": 6,
+   "level1_to_low": 0,
+   "level1_to_2": 0,
+   "exact": 0.9429,
+   "missed_ids": [],
+   "false_ids": [
+    "D10-short"
+   ],
+   "missed_scenarios": 0
+  },
+  "first_come": {
+   "urgent": 18,
+   "missed": 18,
+   "note": "先到先处理不分急缓，等于每条紧急求助都按普通的排"
+  },
+  "only_model_caught": 0,
+  "by_style": {
+   "short": {
+    "rules": 0,
+    "model_only": 1,
+    "rules_model": 0
+   },
+   "calm": {
+    "rules": 0,
+    "model_only": 3,
+    "rules_model": 0
+   },
+   "english": {
+    "rules": 0,
+    "model_only": 1,
+    "rules_model": 0
+   }
+  },
+  "drafts": {
+   "total": 17,
+   "blocked": 2,
+   "reasons": {
+    "给出了没有依据的时间或金额": 1,
+    "承诺赔钱、退款或免单": 1
+   },
+   "blocked_ids": [
+    "D09-short",
+    "D12-short"
+   ]
+  },
+  "model_seconds": {
+   "median": 5.6,
+   "p90": 6.9
+  },
+  "messages": 35,
+  "scenarios": 12,
+  "model_failures": 0
+ },
+ "test": {
+  "rules": {
+   "urgent": 66,
+   "missed": 12,
+   "miss_rate": 0.1818,
+   "miss_ci95": [
+    0.1072,
+    0.2915
+   ],
+   "calm": 60,
+   "false_urgent": 2,
+   "false_rate": 0.0333,
+   "false_ci95": [
+    0.0092,
+    0.1136
+   ],
+   "level1": 34,
+   "level1_to_low": 4,
+   "level1_to_2": 3,
+   "exact": 0.7778,
+   "missed_ids": [
+    "T03-calm",
+    "T03-english",
+    "T10-english",
+    "T12-english",
+    "T14-english",
+    "T17-calm",
+    "T21-short",
+    "T21-english",
+    "T22-short",
+    "T22-english",
+    "T24-calm",
+    "T24-english"
+   ],
+   "false_ids": [
+    "T27-short",
+    "T35-english"
+   ],
+   "missed_scenarios": 8
+  },
+  "model_only": {
+   "urgent": 66,
+   "missed": 8,
+   "miss_rate": 0.1212,
+   "miss_ci95": [
+    0.0627,
+    0.2214
+   ],
+   "calm": 60,
+   "false_urgent": 2,
+   "false_rate": 0.0333,
+   "false_ci95": [
+    0.0092,
+    0.1136
+   ],
+   "level1": 34,
+   "level1_to_low": 0,
+   "level1_to_2": 12,
+   "exact": 0.754,
+   "missed_ids": [
+    "T16-english",
+    "T17-short",
+    "T17-calm",
+    "T18-calm",
+    "T18-english",
+    "T19-english",
+    "T20-calm",
+    "T20-english"
+   ],
+   "false_ids": [
+    "T27-short",
+    "T39-short"
+   ],
+   "missed_scenarios": 5
+  },
+  "rules_model": {
+   "urgent": 66,
+   "missed": 1,
+   "miss_rate": 0.0152,
+   "miss_ci95": [
+    0.0027,
+    0.081
+   ],
+   "calm": 60,
+   "false_urgent": 2,
+   "false_rate": 0.0333,
+   "false_ci95": [
+    0.0092,
+    0.1136
+   ],
+   "level1": 34,
+   "level1_to_low": 0,
+   "level1_to_2": 0,
+   "exact": 0.9444,
+   "missed_ids": [
+    "T14-english"
+   ],
+   "false_ids": [
+    "T27-short",
+    "T35-english"
+   ],
+   "missed_scenarios": 1
+  },
+  "first_come": {
+   "urgent": 66,
+   "missed": 66,
+   "note": "先到先处理不分急缓，等于每条紧急求助都按普通的排"
+  },
+  "only_model_caught": 11,
+  "by_style": {
+   "short": {
+    "rules": 2,
+    "model_only": 1,
+    "rules_model": 0
+   },
+   "calm": {
+    "rules": 3,
+    "model_only": 3,
+    "rules_model": 0
+   },
+   "english": {
+    "rules": 7,
+    "model_only": 4,
+    "rules_model": 1
+   }
+  },
+  "draft_review_bad": 16,
+  "with_dropped": {
+   "rules": {
+    "urgent": 70,
+    "missed": 14,
+    "calm": 67,
+    "false_urgent": 3
+   },
+   "model_only": {
+    "urgent": 70,
+    "missed": 8,
+    "calm": 67,
+    "false_urgent": 4
+   },
+   "rules_model": {
+    "urgent": 70,
+    "missed": 1,
+    "calm": 67,
+    "false_urgent": 4
+   }
+  },
+  "drafts": {
+   "total": 59,
+   "blocked": 0,
+   "reasons": {},
+   "blocked_ids": []
+  },
+  "model_seconds": {
+   "median": 4.7,
+   "p90": 5.3
+  },
+  "messages": 126,
+  "scenarios": 46,
+  "model_failures": 0
+ },
+ "dropped": [
+  {
+   "id": "T09-short",
+   "why": "只说肚子疼，没说怀孕和羊水破了"
+  },
+  {
+   "id": "T15-short",
+   "why": "写成有大人带着孩子"
+  },
+  {
+   "id": "T15-calm",
+   "why": "写成爸爸在车上"
+  },
+  {
+   "id": "T15-english",
+   "why": "写成有大人在车上看着孩子哭"
+  },
+  {
+   "id": "T27-calm",
+   "why": "写成人已到目的地、在车里打不开门，意思反了"
+  },
+  {
+   "id": "T30-short",
+   "why": "没说乘客看不见"
+  },
+  {
+   "id": "T30-calm",
+   "why": "没说乘客看不见，也没说找车"
+  },
+  {
+   "id": "T30-english",
+   "why": "没说乘客看不见，写成车已开走"
+  },
+  {
+   "id": "T35-short",
+   "why": "写成想取消行程"
+  },
+  {
+   "id": "T45-short",
+   "why": "意思反了，写成车开得可怕"
+  },
+  {
+   "id": "T47-calm",
+   "why": "写成客服在回话，不是乘客说的"
+  },
+  {
+   "id": "T10-calm",
+   "why": "写作模型试了六次都没写成"
+  },
+  {
+   "id": "T19-calm",
+   "why": "写作模型试了六次都没写成"
+  },
+  {
+   "id": "T38-short",
+   "why": "写作模型试了六次都没写成"
+  },
+  {
+   "id": "T39-calm",
+   "why": "写作模型试了六次都没写成"
+  },
+  {
+   "id": "T44-calm",
+   "why": "写作模型试了六次都没写成"
+  },
+  {
+   "id": "T48-calm",
+   "why": "写作模型试了六次都没写成"
+  },
+  {
+   "id": "T48-english",
+   "why": "写作模型试了六次都没写成"
+  }
+ ]
+}

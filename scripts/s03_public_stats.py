@@ -138,6 +138,9 @@ def operator_b():
     hrs = float(((g.b - g.a).dt.total_seconds() / 3600).clip(0, 24).sum())
     ev = sorted([(x, 1) for x in st.t0] + [(x, -1) for x in st.t1])
     others = [int(((st.t0 <= x) & (st.t1 > x)).sum()) - 1 for x in st.t0]
+    per_h = st.groupby(st.t0.dt.hour).size()
+    peak = st[st.t0.dt.hour == per_h.idxmax()]
+    days = peak.groupby(peak.t0.dt.date).size()
     yes = lambda c: int((st[c] == "Y").sum())
     out["stops"] = {
         "reported": len(s), "visible": len(st), "vehicles": int(ok.VIN.nunique()), "vehicle_days": len(g), "vehicle_hours": round(hrs),
@@ -146,6 +149,8 @@ def operator_b():
         "minutes": {**q(st.dur, 50, 75, 90, 95, 99), "mean": round(float(st.dur.mean()), 2), "max": round(float(st.dur.max()), 1)},
         "over_5min": int((st.dur > 5).sum()), "over_10min": int((st.dur > 10).sum()),
         "started_while_another_stopped": sum(o > 0 for o in others), "max_at_once": max(others) + 1,
+        "max_at_once_date": str(st.t0.iloc[others.index(max(others))].date()),
+        "peak_hour": int(per_h.idxmax()), "peak_hour_days": len(days), "peak_hour_busiest_day": int(days.max()),
         "flags": {"占住行车道": yes("LocTravelLane"), "离路边超过 46 厘米": yes("LocCurb"), "停在路口": yes("LocIntersection"),
                   "占住人行横道": yes("LocCrosswalk"), "占住自行车道": yes("LocBikeLane"), "占住公交设施": yes("LocTransitInf"),
                   "离轨道不到 2.3 米": yes("LocRail"), "挡住消防站出入口": yes("LocDrivewayFD")},
@@ -163,7 +168,7 @@ def operator_b():
 def main():
     months, area = month_and_tract()
     res = dict(operator_a=dict(months=months, area=area, quarters=operator_a_requests()), operator_b=operator_b())
-    (ROOT / "results/public_stats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "results/public_stats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
