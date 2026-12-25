@@ -68,8 +68,8 @@ def month_and_tract():
                         vmt=[round(p1), round(p2), round(p3)]))
     last = max(k for k in tract if sum(tract[k].values()) > 0)
     s = pd.Series(tract[last]).sort_values(ascending=False)
-    top = max(1, round(len(s) * .1))
-    area = dict(month=f"{last[0]}-{last[1]:02d}", tracts=len(s), trips=int(s.sum()),
+    top = max(1, round((s > 0).sum() * .1))  # 只在有订单的小区里取前一成，没有订单的不拿来凑数
+    area = dict(month=f"{last[0]}-{last[1]:02d}", tracts=len(s), tracts_with_trips=int((s > 0).sum()), trips=int(s.sum()),
                 zero_tracts=int((s == 0).sum()), top10pct_share=round(s.iloc[:top].sum() / s.sum(), 4), top10pct_tracts=top,
                 by_county={COUNTY.get(k, k): int(v) for k, v in s.groupby(s.index.str[:4]).sum().items()})
     return out, area
@@ -154,7 +154,7 @@ def operator_b():
         "flags": {"占住行车道": yes("LocTravelLane"), "离路边超过 46 厘米": yes("LocCurb"), "停在路口": yes("LocIntersection"),
                   "占住人行横道": yes("LocCrosswalk"), "占住自行车道": yes("LocBikeLane"), "占住公交设施": yes("LocTransitInf"),
                   "离轨道不到 2.3 米": yes("LocRail"), "挡住消防站出入口": yes("LocDrivewayFD")},
-        "passenger_on_board": yes("PassengerPresent"), "resolved_by_itself_or_remote": int((st.Resolution == "Resume operations").sum())}
+        "passenger_on_board": yes("PassengerPresent"), "resumed_without_staff_on_site": int((st.Resolution == "Resume operations").sum())}
     crit = (st.LocRail == "Y") | (st.LocDrivewayFD == "Y") | (st.LocIntersection == "Y") | (st.LocCrosswalk == "Y") | (st.LocTransitInf == "Y")
     out["stops"]["critical_place"] = int(crit.sum())
     out["stops"]["critical_p50"] = round(float(st.dur[crit].median()), 2)

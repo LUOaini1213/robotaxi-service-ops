@@ -34,3 +34,10 @@ def test_page_blocks_sending_before_human_takes_over():
     js = ("const t=require('./web/triage.js'),R=require('./config/rules.json');const m=R.templates;"
           "console.log(JSON.stringify([t.canSend({level:1},m[1],R),t.canSend({level:2},m[2],R),t.canSend({level:1,human:true},m[1],R),t.canSend({level:4},m[4],R),t.canSend({level:4},'我们已报警',R)].map(x=>x.length)))")
     assert json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=ROOT, check=True).stdout) == [1, 1, 0, 0, 1]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="需要 node")
+def test_urgent_level_cannot_be_lowered_before_human_takes_over():
+    js = "const t=require('./web/triage.js');console.log(JSON.stringify([{level:1},{level:2},{level:2,human:true},{level:3}].map(t.canChangeLevel)))"
+    assert json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=ROOT, check=True).stdout) == [False, False, True, True]
+    assert "canChangeLevel(q)" in (ROOT / "web/template.html").read_text(encoding="utf-8")

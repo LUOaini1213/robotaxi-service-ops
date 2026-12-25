@@ -97,15 +97,15 @@ function detail() {
   <p><b>建议说：</b><span class="sub">${esc(q.src)}</span></p><textarea id="reply" rows="3" aria-label="回复内容">${esc(text)}</textarea>
   ${q.level >= 3 && q.draft ? `<details><summary>看大模型的草稿（试用）</summary><p>${esc(q.draft)}</p><p class="sub">考试里 ${D.eval.test.draft_review_bad} / ${D.eval.test.drafts.total} 条草稿答非所问或提了做不到的事，所以默认不用。</p><button class="b" id="use">填进回复框，我来改</button></details>` : ""}
   <div id="block"></div><div class="row"><button class="b main" id="send">看过了，确认发送</button>
-  <select id="lv" aria-label="改等级">${[1, 2, 3, 4].map(l => `<option value="${l}" ${l === q.level ? "selected" : ""}>等级 ${l} ${R.levels[l]}</option>`).join("")}</select></div>
-  <p class="sub">这是演示，点发送不会真的发出去。等级可以由人改，改动会记下来。</p>`;
+  <select id="lv" aria-label="改等级" ${canChangeLevel(q) ? "" : "disabled"}>${[1, 2, 3, 4].map(l => `<option value="${l}" ${l === q.level ? "selected" : ""}>等级 ${l} ${R.levels[l]}</option>`).join("")}</select></div>
+  <p class="sub">这是演示，点发送不会真的发出去。等级可以由人改，改动会记下来；等级 1、2 要先接手才能往下改。</p>`;
   const gate = () => { const w = canSend(q, $("#reply").value, R); $("#send").disabled = !!w.length; $("#block").innerHTML = w.length ? `<div class="warn">现在不能发：${w.map(esc).join("；")}</div>` : ""; };
   $("#reply").oninput = () => { q.edited = $("#reply").value; gate(); }; gate();
   if ($("#use")) $("#use").onclick = () => { q.edited = q.draft; q.src = "大模型草稿，人改过再发"; draw(); };
   if ($("#human")) $("#human").onclick = () => { q.human = true; log(`${q.car}：真人接手`); draw(); };
   if ($("#police")) $("#police").onclick = () => { q.police = true; log(`${q.car}：真人报警或叫了救护车（由人点选记录）`); draw(); };
   $("#send").onclick = () => { if (canSend(q, $("#reply").value, R).length) return; log(`${q.car}：等级 ${q.level}，人确认后发出“${$("#reply").value}”`); queue = queue.filter(x => x !== q); sel = sorted()[0] || null; draw(); };
-  $("#lv").onchange = e => { const l = +e.target.value; log(`${q.car}：人把等级从 ${q.level} 改成 ${l}`); q.level = l; q.must = R.actions[l].must; if (l <= 2) { q.reply = R.templates[l]; q.src = "固定话术"; q.edited = null; } draw(); };
+  $("#lv").onchange = e => { const l = +e.target.value; log(`${q.car}：人把等级从 ${q.level} 改成 ${l}`); q.level = l; q.must = R.actions[l].must; q.reply = R.templates[l]; q.src = "固定话术"; q.edited = null; draw(); };
 }
 $("#list").onclick = e => { const b = e.target.closest(".item"); if (b) { sel = queue.find(q => q.t === +b.dataset.t); draw(); if (innerWidth < 760) $("#detail").scrollIntoView({behavior: "smooth"}); } };
 $("#sort").onclick = () => { byLevel = !byLevel; draw(); }; $("#more").onclick = () => { more(3); draw(); }; $("#reset").onclick = reset;
@@ -133,11 +133,11 @@ const more_ = (t, h) => `<details><summary>看表格</summary>${h}</details>`;
 // ---- 官方数据 ----
 const A = D.stats.operator_a, B = D.stats.operator_b, S = B.stops, lastQ = A.quarters.at(-1), am = A.months;
 $("#data").innerHTML = `<h2>运营商 B：免费试运营，车上没有安全员（2026 年 7–9 月）</h2>
-<p class="sub">Zoox 的公开报表，旧金山湾区。这一份表里时间没有被遮住，所以能算等待。${n(B.rows)} 行订单里有 ${n(B.rows_redacted)} 行结果被遮住，下面只算看得见的 ${n(B.completed)} 单已完成订单，没等到车的人不在里面。</p>
-<div class="cards">${card(B.wait_min.total.p50.toFixed(1) + " 分钟", "从叫车到上车的中位数，一半订单等得比这久")}${card(pct(B.wait_min.over_30min_share), "的已完成订单等了 30 分钟以上")}${card(S.per_100_completed.toFixed(1) + " 次", "每 100 单里，车停住 2 分钟以上、要外面帮忙才走的次数")}${card(pct(S.flags["占住行车道"] / S.visible, 0), "的停车占住了行车道")}</div>
+<p class="sub">Zoox 的公开报表，旧金山湾区。这一份表里时间没有被遮住，所以能算等待。${n(B.rows)} 行订单里有 ${n(B.rows_redacted)} 行结果被遮住，下面只算看得见的 ${n(B.completed)} 单已完成订单，没等到车的人不在里面。这是只对排队名单上的乘客和体验店访客开放的小规模服务，不能当成正式运营的水平。</p>
+<div class="cards">${card(B.wait_min.total.p50.toFixed(1) + " 分钟", "从叫车到上车的中位数，一半订单等得比这久")}${card(pct(B.wait_min.over_30min_share), "的已完成订单等了 30 分钟以上")}${card(S.per_100_completed.toFixed(1) + " 次", "每 100 单里，车停住 2 分钟以上、要外面帮忙才走的次数")}${card(pct(S.flags["占住行车道"] / S.visible, 0), "的停车占住了行车道（停在当时不许停车的地方）")}</div>
 <div class="grid" style="margin-top:12px"><div class="card"><h3>等车时间的中位数，按叫车钟点（分钟）</h3>${bars(B.by_hour, {key: r => r.hour + "时", val: r => r.wait_p50, fmt: x => x.toFixed(0), tip: r => `${r.hour} 时：中位数 ${r.wait_p50} 分钟，每 10 人里等最久的 1 人超过 ${r.wait_p90} 分钟，${n(r.rides)} 单`, every: 2})}</div>
 <div class="card"><h3>每 100 单停住几次，按钟点</h3>${bars(B.by_hour, {key: r => r.hour + "时", val: r => r.stops / r.rides * 100, fmt: x => x.toFixed(1), tip: r => `${r.hour} 时：${r.stops} 次停住，${n(r.rides)} 单`, every: 2})}</div>
-<div class="card"><h3>停住时占了哪里（一次可以占多处）</h3>${hbars(Object.entries(S.flags), x => n(x) + " 次")}<p class="sub">共 ${n(S.visible)} 次看得见细节的停车。“占住”不等于别人过不去。</p></div>
+<div class="card"><h3>停住时占了哪里（一次可以占多处）</h3>${hbars(Object.entries(S.flags), x => n(x) + " 次")}<p class="sub">共 ${n(S.visible)} 次看得见细节的停车。“占住行车道”按官方口径，是停在当时不许停车的地方，不等于别人过不去。</p></div>
 <div class="card"><h3>停了多久</h3><p>中位数 ${S.minutes.p50} 分钟；每 10 次里最久的 1 次超过 ${S.minutes.p90} 分钟；最长 ${S.minutes.max} 分钟。</p><p>${S.started_while_another_stopped} 次发生时，已经有别的车停着；最多同时停了 ${S.max_at_once} 辆。</p><p class="sub">这张表只收停 2 分钟以上的，短的不在里面，所以中位数偏大。</p></div></div>
 ${more_("", table(["钟点", "已完成订单", "等车中位数", "等得最久的一成", "停住次数"], B.by_hour.map(r => [r.hour + " 时", n(r.rides), r.wait_p50.toFixed(1), r.wait_p90.toFixed(1), r.stops])))}
 ${B.by_zip.length ? `<h2>不同上车地点等多久（运营商 B）</h2>` + table(["邮编", "已完成订单", "中位数（分钟）", "等得最久的一成（分钟）"], B.by_zip.map(r => [r.zip, n(r.rides), r.wait_p50.toFixed(1), r.wait_p90.toFixed(1)])) : ""}
@@ -154,7 +154,8 @@ const E = D.eval.test, name = {first_come: "先到先处理", rules: "关键词�
 $("#eval").innerHTML = `<h2>最要紧的一个数：紧急的被当成不急，有几次</h2>
 <p>${E.messages} 条求助语句，由另一个没见过规则的模型写；等级事先定好。其中紧急的 ${E.rules.urgent} 条。</p>
 ${table(["做法", "漏掉的紧急求助", "其中等级 1", "不急的被当成急"], [["先到先处理", "不分急缓", "", ""], ...["rules", "model_only", "rules_model"].map(k => [name[k], `${E[k].missed} / ${E[k].urgent}`, `${E[k].level1_to_low} / ${E[k].level1}`, `${E[k].false_urgent} / ${E[k].calm}`])])}
-<h2>大模型起草的回复：没过关</h2><p>${E.drafts.total} 条草稿里，按禁用说法检查，程序拦下 ${E.drafts.blocked} 条；但 AI 助手逐条看，${E.draft_review_bad} 条答非所问，或者提了做不到的事，比如问乘客有没有联系“其他司机”。所以排队台默认只用固定话术。</p>
+<p>把被剔除的 ${E.with_dropped.rules.urgent + E.with_dropped.rules.calm - E.messages} 条也算进去：漏掉的紧急求助，关键词规则 ${E.with_dropped.rules.missed} / ${E.with_dropped.rules.urgent}，规则加大模型 ${E.with_dropped.rules_model.missed} / ${E.with_dropped.rules_model.urgent}；误报分别是 ${E.with_dropped.rules.false_urgent} / ${E.with_dropped.rules.calm} 和 ${E.with_dropped.rules_model.false_urgent} / ${E.with_dropped.rules_model.calm}。</p>
+<h2>大模型起草的回复：没过关</h2><p>${E.drafts.total} 条草稿里，按禁用说法检查，程序拦下 ${E.drafts.blocked} 条；但 AI 助手逐条看，至少 ${E.draft_review_bad} 条答非所问，或者提了做不到的事，比如问乘客有没有联系“其他司机”。所以排队台默认只用固定话术。</p>
 <h2>规则加大模型还是判错的</h2>${table(["求助", "场景", "该是", "判成"], D.errors.map(e => [esc(e.text), esc(e.desc), e.truth, e.got]))}
 <p class="sub">语句是模型写的，不是真实乘客说的；同一场景有几种说法，不是互相独立的；场景和规则是同一个 AI 助手写的，类别对得上，真实求助会更杂、结果多半更差。换成真实求助要重新考。</p>`;
 
@@ -166,7 +167,7 @@ $("#sim").innerHTML = `<h2>${Q.agents} 个协助人员，看多少辆车时，�
 <h2>想守住一个等待目标，最多能看几辆车</h2>
 ${table(["目标：95% 的紧急求助在…内有人接", ...ks.map(k => name[k])], Object.entries(Q.capacity).map(([g, r]) => [g + " 秒", ...ks.map(k => n(r[k]))]))}
 <p class="sub">每辆车每小时 ${Q.requests_per_vehicle_hour.toFixed(3)} 次求助：停车次数来自公开表；每 100 单 ${Q.base.contacts_per_100_rides} 次乘客求助、一次处理平均 ${Q.base.handle_min} 分钟，都是假设。换假设的结果在说明里。停不到 2 分钟的求助公开表里没有，没算进去，所以这里的车数偏多，只能用来比较几种排法，不能照着定人手。</p>`;
-function sim() { const r = Q.table[+$("#veh").value]; $("#simbar").innerHTML = hbars(ks.map(k => [name[k], r[k].urgent_p95_sec]), x => n(Math.round(x)) + " 秒"); $("#simtxt").textContent = `这时人员约有 ${pct(r.first_come.load, 0)} 的时间在忙。不急的求助平均等待：先到先处理 ${Math.round(r.first_come.other_mean_sec)} 秒，规则加大模型 ${Math.round(r.rules_model.other_mean_sec)} 秒。`; }
+function sim() { const r = Q.table[+$("#veh").value]; $("#simbar").innerHTML = hbars(ks.map(k => [name[k], r[k].urgent_p95_sec]), x => n(Math.round(x)) + " 秒"); $("#simtxt").textContent = `这时人员约有 ${pct(r.first_come.load, 0)} 的时间在忙。不急的求助平均等待：先到先处理 ${Math.round(r.first_come.other_mean_sec)} 秒，规则加大模型 ${Math.round(r.rules_model.other_mean_sec)} 秒。约 ${pct(Q.urgent_known_from_state, 0)} 的紧急求助看车辆状态就知道，所以大部分改善来自写死的规则，大模型只再帮一点。`; }
 $("#veh").onchange = sim; sim();
 
 // ---- 说明 ----

@@ -28,4 +28,8 @@ function canSend(item, text, R) {
   if (item.level <= 2 && !item.human) why.unshift("等级 " + item.level + " 要先由真人接手");
   return why;
 }
-if (typeof module !== "undefined") module.exports = {decide, checkReply, canSend};
+function canChangeLevel(item) {
+  // 等级 1、2 没有真人接手之前，不能往下改，免得绕过上面那一条
+  return item.level > 2 || !!item.human;
+}
+if (typeof module !== "undefined") module.exports = {decide, checkReply, canSend, canChangeLevel};

@@ -4,7 +4,10 @@ import io
 import json
 import pathlib
 import re
+import zipfile
 from collections import Counter
+
+import pytest
 
 from scripts import s02_aggregate_big as big
 from scripts import s03_public_stats as pub
@@ -78,3 +81,43 @@ def test_generated_files_are_current():
 def test_sources_have_url_and_date():
     for s in json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8")):
         assert s["url"].startswith("https://") and re.fullmatch(r"2026-12-\d\d", s["seen"])
+
+
+def test_operator_b_by_hand(tmp_path, monkeypatch):
+    """手写四单、两次停车，答案能心算，用来核对等车、派车占比和停车重叠的算法。"""
+    d = "20260701 "
+    trip = lambda ok, a, b, c, e: ["Y" if ok else "REDACTED", *(d + x if ok else "REDACTED" for x in (a, b, c, e)), "V1", "1", "1", "2", "94110"]
+    trips = [trip(1, "09:00:00", "09:06:00", "09:10:00", "09:20:00"), trip(1, "10:00:00", "10:10:00", "10:40:00", "10:50:00"),
+             trip(1, "11:00:00", "11:04:00", "11:30:00", "11:40:00"), trip(0, "", "", "", "")]
+    locs = ["LocCurb", "LocTravelLane", "LocIntersection", "LocCrosswalk", "LocBikeLane", "LocTransitInf", "LocRail", "LocDrivewayFD"]
+    stops = [[d + "09:00:00", d + "09:06:00", *"YYYNNNNN", "Y", "Resume operations"], [d + "09:05:00", d + "09:08:00", *"NYNNNNNN", "N", "Resume operations"],
+             ["REDACTED"] * 12]
+    table = lambda head, rows: "\n".join(",".join(r) for r in [head, *rows])
+    (tmp_path / "pilot").mkdir()
+    with zipfile.ZipFile(tmp_path / "pilot/av-pilot-2026q3.zip", "w") as z:
+        z.writestr("a_Driverless_Trip-Level.csv", table(["TripFulfilled", "TripStartDate", "TripAcceptDate", "TripPickupDate", "TripDropoffDate", "VIN",
+                                                         "VMTP1", "VMTP2", "VMTP3", "PickUpZip"], trips))
+        z.writestr("a_Driverless_Stoppage-Incident.csv", table(["DateTime", "TimeResolution", *locs, "PassengerPresent", "Resolution"], stops))
+        z.writestr("a_Driverless_Month-Level.csv", "TotalTrips,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3\n3,1,1,2\n")
+    monkeypatch.setattr(pub, "RAW", tmp_path)
+    b = pub.operator_b()
+    assert (b["completed"], b["rows_redacted"], b["wait_min"]["total"]["p50"]) == (3, 1, 30)
+    assert b["wait_min"]["queue_share_of_wait"] == pytest.approx(20 / 80)
+    assert b["wait_min"]["over_30min_share"] == pytest.approx(1 / 3, abs=1e-4)
+    s = b["stops"]
+    assert (s["reported"], s["visible"], s["per_100_completed"], s["max_at_once"], s["started_while_another_stopped"], s["over_5min"], s["critical_place"]) == (3, 2, 100, 2, 1, 1, 1)
+    assert (s["flags"]["占住行车道"], s["flags"]["离路边超过 46 厘米"], s["passenger_on_board"]) == (2, 1, 1)
+    assert b["empty_share"] == .5
+
+
+def test_scores_split_by_source_add_up():
+    t = R("triage_eval")["test"]
+    for h in ("rules", "model_only", "rules_model"):
+        a, b = t["by_source"]["state"][h], t["by_source"]["talk"][h]
+        for k in ("urgent", "missed", "calm", "false_urgent"):
+            assert a[k] + b[k] == t[h][k]
+    assert ev.score(ev.load("test")[0], "no_words")["missed"] == t["no_words_after_the_fact"]["missed"]
+    every, _ = ev.load("test", keep_dropped=True)
+    for h, want in t["with_dropped"].items():
+        got = ev.score(every, h)
+        assert {k: got[k] for k in want} == want and want["urgent"] + want["calm"] > t["messages"]

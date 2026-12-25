@@ -30,6 +30,13 @@ M = [
     ("scripts/s02_aggregate_big.py", "buf.count('\"') % 2 == 0", "True", "跨行的引号拆错"),
     ("web/triage.js", "a[0] - b[0]", "b[0] - a[0]", "网页取最不急的一条"),
     ("web/triage.js", "item.level <= 2 && !item.human", "false", "网页不等真人接手就能发"),
+    ("scripts/s07_simulate.py", "+ talk * contact_urgent\n", "+ talk\n", "仿真里把所有留言都当紧急"),
+    ("scripts/s07_simulate.py", 'miss=by_state * a["missed"] / a["urgent"] + (1 - by_state)', 'miss=(1 - by_state) * a["missed"] / a["urgent"] + by_state', "两类紧急求助的比例用反"),
+    ("scripts/s03_public_stats.py", 'mins("req", "acc")', 'mins("acc", "pick")', "派车前的等待算成派车后的"),
+    ("scripts/s03_public_stats.py", "(ok.wait > 30)", "(ok.wait >= 30)", "30 分钟以上多算了正好 30 分钟的"),
+    ("scripts/s06_evaluate.py", '(m["id"] in drop and not keep_dropped)', 'm["id"] in drop', "说是算进剔除的，其实没算"),
+    ("web/triage.js", "item.level > 2 || !!item.human", "true", "网页不接手也能把等级改低"),
+    ("robotaxi_ops/triage.py", "一二三四五六七八九十几半", "", "回复里的中文时间拦不住"),
     ("config/rules.json", '"min_stop": 10, "why": "车停在铁轨上"', '"min_stop": 60, "why": "车停在铁轨上"', "铁轨时限放宽"),
 ]
 

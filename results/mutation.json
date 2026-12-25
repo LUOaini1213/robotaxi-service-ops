@@ -1,6 +1,6 @@
 {
- "total": 23,
- "caught": 23,
+ "total": 30,
+ "caught": 30,
  "items": [
   {
    "file": "robotaxi_ops/triage.py",
@@ -133,6 +133,48 @@
    "change": "网页不等真人接手就能发",
    "caught": true,
    "by": "test_page_blocks_sending_before_human_takes_over"
+  },
+  {
+   "file": "scripts/s07_simulate.py",
+   "change": "仿真里把所有留言都当紧急",
+   "caught": true,
+   "by": "test_table_cell_recomputes"
+  },
+  {
+   "file": "scripts/s07_simulate.py",
+   "change": "两类紧急求助的比例用反",
+   "caught": true,
+   "by": "test_miss_rate_is_weighted_by_where_urgent_requests_come_from"
+  },
+  {
+   "file": "scripts/s03_public_stats.py",
+   "change": "派车前的等待算成派车后的",
+   "caught": true,
+   "by": "test_operator_b_by_hand"
+  },
+  {
+   "file": "scripts/s03_public_stats.py",
+   "change": "30 分钟以上多算了正好 30 分钟的",
+   "caught": true,
+   "by": "test_operator_b_by_hand"
+  },
+  {
+   "file": "scripts/s06_evaluate.py",
+   "change": "说是算进剔除的，其实没算",
+   "caught": true,
+   "by": "test_scores_split_by_source_add_up"
+  },
+  {
+   "file": "web/triage.js",
+   "change": "网页不接手也能把等级改低",
+   "caught": true,
+   "by": "test_urgent_level_cannot_be_lowered_before_human_takes_over"
+  },
+  {
+   "file": "robotaxi_ops/triage.py",
+   "change": "回复里的中文时间拦不住",
+   "caught": true,
+   "by": "test_page_rules_match_python"
   },
   {
    "file": "config/rules.json",

@@ -560,10 +560,11 @@
   "area": {
    "month": "2024-12",
    "tracts": 1351,
+   "tracts_with_trips": 571,
    "trips": 541372,
    "zero_tracts": 780,
-   "top10pct_share": 0.7545,
-   "top10pct_tracts": 135,
+   "top10pct_share": 0.5402,
+   "top10pct_tracts": 57,
    "by_county": {
     "洛杉矶": 137874,
     "旧金山": 400731,
@@ -983,7 +984,7 @@
     "挡住消防站出入口": 1
    },
    "passenger_on_board": 311,
-   "resolved_by_itself_or_remote": 1525,
+   "resumed_without_staff_on_site": 1525,
    "critical_place": 267,
    "critical_p50": 2.58,
    "other_p50": 2.82,

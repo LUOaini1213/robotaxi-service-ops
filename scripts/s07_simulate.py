@@ -23,15 +23,26 @@ def rates(contacts, contact_urgent, busy=1.0):
     return (stops + talk) * busy, urgent / (stops + talk)
 
 
-def methods():
+def methods(contacts, contact_urgent):
+    """每种排法的漏判、误报和延迟。紧急求助分两类：光看车辆状态就知道的（停在要害位置），和要听懂乘客的话才知道的。
+    两类的漏判率差很多，按仿真里各占多少来合，不能拿考试的总漏判率直接套。"""
+    s = P["stops"]
+    stops = s["per_vehicle_hour"]
+    talk = P["month_table_trips"] / s["vehicle_hours"] * contacts / 100
+    crit = stops * s["critical_place"] / s["visible"]
+    by_state = crit / (crit + talk * contact_urgent)  # 紧急求助里，看状态就知道的占多少
+    calm_talk = talk * (1 - contact_urgent)
+    calm_talk /= calm_talk + stops - crit  # 不急的里，乘客留言占多少；只有留言会被误报
     m = {"first_come": dict(miss=None, false=0, late_share=0, late_min=0)}
     for k in ("rules", "model_only", "rules_model"):
-        m[k] = dict(miss=E[k]["miss_rate"], false=E[k]["false_rate"], late_share=0, late_min=0)
+        a, b = E["by_source"]["state"][k], E["by_source"]["talk"][k]
+        m[k] = dict(miss=by_state * a["missed"] / a["urgent"] + (1 - by_state) * b["missed"] / b["urgent"],
+                    false=calm_talk * b["false_urgent"] / b["calm"], late_share=0, late_min=0)
     sec = E["model_seconds"]["median"] / 60
-    m["rules_model"].update(late_share=E["only_model_caught"] / E["rules"]["urgent"], late_min=sec)
-    m["model_only"].update(late_share=1 - E["model_only"]["miss_rate"], late_min=sec)
+    m["rules_model"].update(late_share=(1 - by_state) * E["only_model_caught"] / E["by_source"]["talk"]["rules"]["urgent"], late_min=sec)
+    m["model_only"].update(late_share=1 - m["model_only"]["miss"], late_min=sec)
     m["perfect"] = dict(miss=0, false=0, late_share=0, late_min=0)
-    return m
+    return m, by_state
 
 
 def measure(c, vehicles, handle, contacts, cu, busy, m, seeds):
@@ -61,10 +72,11 @@ def capacity(c, goal, base, m):
 
 
 def main():
-    ms, c = methods(), A["agents"]
+    c = A["agents"]
     base = {k: A[k]["base"] for k in ("contacts_per_100_rides", "contact_urgent_share", "handle_min", "busy_factor")}
+    ms, by_state = methods(base["contacts_per_100_rides"], base["contact_urgent_share"])
     r, share = rates(base["contacts_per_100_rides"], base["contact_urgent_share"])
-    out = dict(agents=c, goal_sec=A["goal_sec"], base=base, requests_per_vehicle_hour=round(r, 4), urgent_share=round(share, 4), inputs=ms)
+    out = dict(agents=c, goal_sec=A["goal_sec"], base=base, requests_per_vehicle_hour=round(r, 4), urgent_share=round(share, 4), urgent_known_from_state=round(by_state, 4), inputs=ms)
     args = (base["handle_min"], base["contacts_per_100_rides"], base["contact_urgent_share"], base["busy_factor"])
     fleet = [int(round(x * c * 60 / base["handle_min"] / r / 10) * 10) for x in (.5, .7, .8, .9)]
     out["table"] = [dict(vehicles=v, per_agent=round(v / c), **{k: measure(c, v, *args, m, A["seeds"]) for k, m in ms.items()}) for v in fleet]
@@ -77,13 +89,15 @@ def main():
             b = {**base, key: A[key][end]}
             if b == base:
                 continue
+            ms, _ = methods(b["contacts_per_100_rides"], b["contact_urgent_share"])
             row = {k: measure(c, v, b["handle_min"], b["contacts_per_100_rides"], b["contact_urgent_share"], b["busy_factor"], ms[k], 3)
                    for k in ("first_come", "rules", "rules_model")}
-            cap = {k: capacity(c, 120, b, ms[k]) for k in ("first_come", "rules_model")}
+            cap = {k: capacity(c, 120, b, ms[k]) for k in ("first_come", "rules", "rules_model")}
             out["sensitivity"].append(dict(change=key, value=A[key][end], vehicles=v, **row, capacity_120=cap))
     # 和公式解对一遍
     u, o = r * share * v / 60, r * (1 - share) * v / 60
     f, h, l = theory_waits(c, u, o, base["handle_min"])
+    ms, _ = methods(base["contacts_per_100_rides"], base["contact_urgent_share"])
     x, y = measure(c, v, *args, ms["first_come"], 10), measure(c, v, *args, ms["perfect"], 10)
     out["check"] = dict(vehicles=v, fifo_formula=round(f * 60, 1), fifo_sim=x["urgent_mean_sec"], urgent_formula=round(h * 60, 1),
                         urgent_sim=y["urgent_mean_sec"], other_formula=round(l * 60, 1), other_sim=y["other_mean_sec"])

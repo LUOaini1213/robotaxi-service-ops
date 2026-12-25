@@ -84,6 +84,57 @@
    "missed": 18,
    "note": "先到先处理不分急缓，等于每条紧急求助都按普通的排"
   },
+  "by_source": {
+   "state": {
+    "rules": {
+     "urgent": 3,
+     "missed": 0,
+     "calm": 0,
+     "false_urgent": 0
+    },
+    "model_only": {
+     "urgent": 3,
+     "missed": 3,
+     "calm": 0,
+     "false_urgent": 0
+    },
+    "rules_model": {
+     "urgent": 3,
+     "missed": 0,
+     "calm": 0,
+     "false_urgent": 0
+    }
+   },
+   "talk": {
+    "rules": {
+     "urgent": 15,
+     "missed": 0,
+     "calm": 17,
+     "false_urgent": 0
+    },
+    "model_only": {
+     "urgent": 15,
+     "missed": 2,
+     "calm": 17,
+     "false_urgent": 1
+    },
+    "rules_model": {
+     "urgent": 15,
+     "missed": 0,
+     "calm": 17,
+     "false_urgent": 1
+    }
+   }
+  },
+  "no_words_after_the_fact": {
+   "urgent": 18,
+   "missed": 1,
+   "calm": 17,
+   "false_urgent": 1,
+   "missed_ids": [
+    "D04-calm"
+   ]
+  },
   "only_model_caught": 0,
   "by_style": {
    "short": {
@@ -229,6 +280,58 @@
    "urgent": 66,
    "missed": 66,
    "note": "先到先处理不分急缓，等于每条紧急求助都按普通的排"
+  },
+  "by_source": {
+   "state": {
+    "rules": {
+     "urgent": 17,
+     "missed": 0,
+     "calm": 0,
+     "false_urgent": 0
+    },
+    "model_only": {
+     "urgent": 17,
+     "missed": 5,
+     "calm": 0,
+     "false_urgent": 0
+    },
+    "rules_model": {
+     "urgent": 17,
+     "missed": 0,
+     "calm": 0,
+     "false_urgent": 0
+    }
+   },
+   "talk": {
+    "rules": {
+     "urgent": 49,
+     "missed": 12,
+     "calm": 60,
+     "false_urgent": 2
+    },
+    "model_only": {
+     "urgent": 49,
+     "missed": 3,
+     "calm": 60,
+     "false_urgent": 2
+    },
+    "rules_model": {
+     "urgent": 49,
+     "missed": 1,
+     "calm": 60,
+     "false_urgent": 2
+    }
+   }
+  },
+  "no_words_after_the_fact": {
+   "urgent": 66,
+   "missed": 2,
+   "calm": 60,
+   "false_urgent": 0,
+   "missed_ids": [
+    "T14-calm",
+    "T14-english"
+   ]
   },
   "only_model_caught": 11,
   "by_style": {

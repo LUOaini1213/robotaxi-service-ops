@@ -8,7 +8,7 @@ from math import sqrt
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from robotaxi_ops.triage import RULES, check_reply, decide, state_hits, word_hits  # noqa: E402
+from robotaxi_ops.triage import RULES, check_reply, decide, fact_hits, state_hits  # noqa: E402
 
 
 def wilson(k, n, z=1.96):
@@ -36,8 +36,11 @@ def load(split, keep_dropped=False):
         both = decide(m["text"], st, r["facts"])
         # 大模型没给出结果时按“紧急”处理，宁可多看一眼
         out.append({**m, "desc": s["desc"], "state": s["state"], "truth": int(s["level"]), "model": r, "levels": {
-            "rules": words["level"], "model_only": r["lone_level"] or 2, "rules_model": both["level"]}, "hits": both["hits"],
-            "word_or_state": bool(state_hits(st) or word_hits(m["text"]))})
+            "rules": words["level"], "model_only": r["lone_level"] or 2, "rules_model": both["level"],
+            # 事后补算：不用词表，只用车辆状态规则加大模型听出来的情况
+            "no_words": min([h[0] for h in state_hits(st) + fact_hits(r["facts"])], default=4)},
+            # 光看车辆状态就能判成紧急的（铁轨、消防站、路口、碰撞等）；其余要靠听懂乘客的话
+            "source": "state" if min([h[0] for h in state_hits(st)], default=4) <= 2 else "talk"})
     return out, len(drop)
 
 
@@ -47,8 +50,8 @@ def score(rows, how):
     miss = [r["id"] for r in urgent if r["levels"][how] >= 3]
     false = [r["id"] for r in calm if r["levels"][how] <= 2]
     lvl1 = [r for r in rows if r["truth"] == 1]
-    return dict(urgent=len(urgent), missed=len(miss), miss_rate=round(len(miss) / len(urgent), 4), miss_ci95=wilson(len(miss), len(urgent)),
-                calm=len(calm), false_urgent=len(false), false_rate=round(len(false) / len(calm), 4), false_ci95=wilson(len(false), len(calm)),
+    return dict(urgent=len(urgent), missed=len(miss), miss_rate=round(len(miss) / len(urgent), 4) if urgent else None, miss_ci95=wilson(len(miss), len(urgent)) if urgent else None,
+                calm=len(calm), false_urgent=len(false), false_rate=round(len(false) / len(calm), 4) if calm else None, false_ci95=wilson(len(false), len(calm)) if calm else None,
                 level1=len(lvl1), level1_to_low=sum(r["levels"][how] >= 3 for r in lvl1), level1_to_2=sum(r["levels"][how] == 2 for r in lvl1),
                 exact=round(sum(r["levels"][how] == r["truth"] for r in rows) / len(rows), 4), missed_ids=miss, false_ids=false,
                 missed_scenarios=len({i.split("-")[0] for i in miss}))
@@ -63,6 +66,9 @@ def main():
         r = {h: score(rows, h) for h in ("rules", "model_only", "rules_model")}
         urgent = [x for x in rows if x["truth"] <= 2]
         r["first_come"] = dict(urgent=len(urgent), missed=len(urgent), note="先到先处理不分急缓，等于每条紧急求助都按普通的排")
+        r["by_source"] = {s: {h: {k: v for k, v in score([x for x in rows if x["source"] == s], h).items() if k in ("urgent", "missed", "calm", "false_urgent")}
+                              for h in ("rules", "model_only", "rules_model")} for s in ("state", "talk")}
+        r["no_words_after_the_fact"] = {k: v for k, v in score(rows, "no_words").items() if k in ("urgent", "missed", "calm", "false_urgent", "missed_ids")}
         # 只有大模型听出来、规则没听出来的紧急求助
         r["only_model_caught"] = sum(x["levels"]["rules"] >= 3 and x["levels"]["rules_model"] <= 2 for x in urgent)
         r["by_style"] = {s: {h: sum(x["levels"][h] >= 3 for x in urgent if x["style"] == s) for h in ("rules", "model_only", "rules_model")}

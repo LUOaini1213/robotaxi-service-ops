@@ -57,8 +57,21 @@ def test_result_file_is_sane():
 def test_table_cell_recomputes():
     from scripts.s07_simulate import measure, methods
     d = json.loads((ROOT / "results/queue_sim.json").read_text(encoding="utf-8"))
-    row, b, m = d["table"][0], d["base"], methods()
+    row, b = d["table"][0], d["base"]
+    m, _ = methods(b["contacts_per_100_rides"], b["contact_urgent_share"])
     for k in ("first_come", "rules_model"):
         x = measure(d["agents"], row["vehicles"], b["handle_min"], b["contacts_per_100_rides"], b["contact_urgent_share"], b["busy_factor"], m[k], 10)
         assert x["urgent_p95_sec"] == pytest.approx(row[k]["urgent_p95_sec"], rel=.02)
         assert x["other_mean_sec"] == pytest.approx(row[k]["other_mean_sec"], rel=.02)
+
+
+def test_miss_rate_is_weighted_by_where_urgent_requests_come_from():
+    """没有乘客留言时，紧急求助全是车停在要害位置，规则一条都不会漏；全靠留言时，漏判率等于考试里听话那部分的。"""
+    from scripts.s07_simulate import E, methods
+    m, by_state = methods(0, .05)
+    assert by_state == 1 and m["rules"]["miss"] == 0 and m["model_only"]["miss"] == pytest.approx(5 / 17)
+    m, by_state = methods(1e9, 1)
+    t = E["by_source"]["talk"]["rules"]
+    assert by_state < 1e-6 and m["rules"]["miss"] == pytest.approx(t["missed"] / t["urgent"], rel=1e-4)
+    base, _ = methods(5, .05)
+    assert base["rules"]["miss"] < E["rules"]["miss_rate"]
